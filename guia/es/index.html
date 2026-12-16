@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onde Dói DR — crea el plan de movimientos en la consulta y haz seguimiento del dolor del paciente</title>
+<meta name="description" content="Para médicos y fisioterapeutas: firma el plan de movimientos en la consulta y compártelo con un enlace o un código QR. En el panel puedes ver cómo evoluciona el dolor del paciente, si sigue el plan y si hay alertas. Gratis y sin registro.">
+<meta property="og:title" content="Onde Dói DR: el plan de la consulta en el celular del paciente y el seguimiento del dolor en tu panel">
+<meta property="og:description" content="Crea el plan en la consulta, compártelo con un enlace o un código QR y haz seguimiento del dolor del paciente. Gratis en inema.club.">
+<meta property="og:image" content="https://inematds.github.io/onde-doi-dr/guia/assets/banner-es.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/onde-doi-dr/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/onde-doi-dr/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/onde-doi-dr/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* só as cenas deste guia */
+.cena-p .cp-form{display:flex;flex-direction:column;gap:8px}
+.cena-p .cp-reg{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.cena-p .cp-mov{display:grid;grid-template-columns:22px 1fr;column-gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card)}
+.cena-p .cp-mov.on{border-color:var(--amb)}
+.cena-p .cp-mov i,.cena-p .cp-ass i{font-style:normal;color:var(--amb);font-weight:800}
+.cena-p .cp-mov em{grid-column:2;font-style:normal;font-size:.85rem;color:var(--mut)}
+.cena-p .cp-lim{display:flex;flex-wrap:wrap;gap:6px}
+.cena-p .cp-lim span{font-size:.8rem;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--txt)}
+.cena-p .cp-ass{font-size:.85rem;border-left:3px solid var(--amb);padding:4px 0 4px 10px;color:var(--txt)}
+.cena-p .cp-qr{display:flex;align-items:center;gap:12px;margin-top:12px}
+.cena-p .cp-qr img{width:104px;height:104px;border-radius:8px;background:#fff}
+.cena-p .cp-qr p{font-weight:600;font-size:.9rem}
+.cena-d .cd-des{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:400/190;background:#14141a}
+.cena-d .cd-des img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 88%}
+.cena-d .cd-des .pose{position:absolute;inset:0}
+.cena-d .pose[data-at]{opacity:0}
+.cena-d .pose1.cur,.cena-d .pose2.on{opacity:1}
+.cena-d .cd-dia{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:.9rem}
+.cena-d .cd-dia b{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font:800 .95rem Sora,sans-serif}
+.cena-d .cd-dia b.ok{background:var(--card);border:1px solid var(--amb);color:var(--amb)}
+.cena-d .cd-dia b.ruim{background:#ef4444;color:#fff}
+.cena-d .cd-pare{margin-top:10px;border:1px solid #ef4444;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.cena-d .cd-pare b{color:#f87171;font-family:Sora,sans-serif}
+.cena-d .cd-pare span{font-size:.85rem}
+.cena-n .cn-msg{border-radius:12px 12px 12px 2px;background:#1f3b2c;color:#e9f7ee;padding:8px 12px;font-size:.88rem;max-width:90%}
+.cena-n .cn-msg b{display:block;font:600 .7rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6ee7a0}
+.cena-n .cn-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.cena-n .cn-nums p{border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:.74rem;line-height:1.25;color:var(--mut);background:var(--card)}
+.cena-n .cn-nums b{display:block;font:800 1.15rem Sora,sans-serif;color:var(--txt)}
+.cena-n .cn-nums .v{border-color:#ef4444}.cena-n .cn-nums .v b{color:#f87171}
+.cena-n .cn-nums .a{border-color:var(--amb)}.cena-n .cn-nums .a b{color:var(--amb)}
+.cena-n .cn-alerta{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.86rem;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--card)}
+.cena-n .cn-alerta .pil{border:1px solid #ef4444;color:#f87171;border-radius:999px;padding:1px 8px;font:700 .66rem Sora,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.cena-n .cn-alerta .t{flex-basis:100%;color:var(--mut)}
+.cena-n .cn-graf{margin-top:10px}.cena-n .cn-graf img{display:block;width:100%;height:auto;border-radius:10px}
+.cena-n .cn-ciente{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.cena-n .cn-ciente span{border:1px solid var(--line);border-radius:8px;padding:4px 12px;font:600 .8rem Sora,sans-serif}
+.cena-n .cn-ciente .c{border-color:var(--amb);color:var(--amb)}
+.q-cab{display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px;align-items:center;margin-top:16px}
+.q-cab .q-img{aspect-ratio:3/2}
+.q-cab .sub{margin:0}
+@media (max-width:760px){.q-cab{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🩺 Onde Dói DR</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Secciones"><a href="#jeitos">Las 3 partes</a><a href="#importantes">Preguntas</a><a href="#comecar">En la práctica</a><a href="#video">Videos</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a class="on" aria-current="true" href="./">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Onde Dói DR</span> <span class="esp">monitorea al paciente con dolor entre consultas</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Armas el plan.</span> <span class="l">Lo lleva en su celular.</span> <span class="l"><em>Monitoreas el dolor.</em></span></span>
+</h1>
+<p class="lead">Entre consultas, pierdes de vista al paciente con dolor. No sabes si hizo los movimientos o si el dolor empeoró. Con Onde Dói DR firmas el plan en la consulta y se lo compartes por enlace o código QR. El paciente registra el dolor a diario. Cuando te envía el informe por WhatsApp, tu panel muestra los números y las alertas.</p>
+</div>
+<figure class="f2"><img alt="Banner de Onde Dói DR: una fisioterapeuta muestra el código QR del plan en el celular" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar la instrucción y empezar</a>
+<a class="btn ghost" href="https://inematds.github.io/onde-doi-dr/app/profissional/" target="_blank" rel="noopener">Abrir el panel</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Gratis. Se abre en el navegador sin registrarte ni instalar nada.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Nada se envía a un servidor. El panel queda en tu navegador y el diario, en el celular del paciente.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>El 16 de diciembre de 2026 se superaron 17 pruebas de las funciones básicas y 22 verificaciones de principio a fin.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="En el consultorio, una fisioterapeuta le muestra el celular a un paciente con dolor de espalda" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">En una frase</p>
+<p class="frase"><strong>Quieres saber cómo sigue tu paciente con dolor entre consultas, sin tener que esperar a la próxima cita para descubrir que empeoró.</strong> Este panel gratuito reúne tres cosas:</p>
+<ul class="tres-j">
+<li>el plan: eliges los movimientos, la dosis y cuándo quieres recibir avisos. Lo firmas y lo compartes por enlace o código QR;</li>
+<li>el diario del paciente: una animación de cada movimiento, el dolor de 0 a 10 y las señales de alerta de cada día;</li>
+<li>el panel: las cifras de arriba, la lista "Precisa de você" ("Te necesita") y la evolución de cada paciente.</li>
+</ul>
+<p class="mut">Te enteras de lo que el paciente te envía. El informe te llega por WhatsApp cuando toca "Enviar". Si el dolor supera el límite, la app le pide que lo envíe.</p>
+<h2 style="margin-top:44px">Qué significa "firmar el plan"</h2>
+<p class="sub">Escribes tu nombre y tu número de registro profesional. Confirmas que evaluaste al paciente y que le indicas esos movimientos. El plan queda firmado por ti. El paciente lo lee y acepta el seguimiento. Es gratis para la comunidad, sin cobros ni contratos.</p>
+<p class="analogia"><b>Como en el día a día:</b> es como una receta con tu sello. El paciente la abre en el celular, ve la animación de cada movimiento y te devuelve el diario completo cuando se lo pides.</p>
+</div></div></section>
+
+
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quién</p>
+<h2>Es para ti si…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Con una tableta en la mano, un fisioterapeuta le indica a una paciente sentada que estire la pierna" class="quem-img" height="507" loading="lazy" src="../assets/quem-consultorio.jpg" width="760"/>
+<h3>Atiendes en un consultorio</h3>
+<p>El paciente viene una vez por semana y jura que hizo los ejercicios. Quieres ver qué hizo y cómo cambió el dolor día a día.</p>
+<p class="usa">Usa el plan firmado y el registro diario de cada paciente</p></article>
+<article class="pub"><img alt="Un médico sentado en su escritorio en la clínica mira un gráfico con un punto rojo en la pantalla de su laptop" class="quem-img" height="507" loading="lazy" src="../assets/quem-clinica.jpg" width="760"/>
+<h3>Atiendes a muchos pacientes</h3>
+<p>En la clínica o el centro de salud, pasan semanas hasta la próxima consulta. Quieres saber primero quién empeoró y quién dejó de avisar cómo se siente.</p>
+<p class="usa">Usa las cifras de arriba y la lista "Precisa de você"</p></article>
+<article class="pub"><img alt="Una médica envía un mensaje desde su celular mientras tiene una videollamada abierta en su oficina en casa" class="quem-img" height="507" loading="lazy" src="../assets/quem-distancia.jpg" width="760"/>
+<h3>Orientas a tus pacientes a distancia</h3>
+<p>La consulta fue por videollamada y el paciente vive lejos. Envías el plan por WhatsApp y recibes el informe por ahí mismo.</p>
+<p class="usa">Usa WhatsApp para enviar el enlace del plan y recibir el informe</p></article>
+</div>
+</div></section>
+
+
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Banner con las partes de Onde Dói DR: plan firmado, código QR, diario del dolor, señales de alerta, panel e informe por WhatsApp" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Cómo funciona</p>
+<h2>Cómo funciona Onde Dói DR en 4 pasos</h2>
+<p class="sub">Haces el paso 1 en la consulta y el paso 4 cuando llega el informe. Entre esos pasos, el paciente sigue las indicaciones de la app.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Preparas y firmas el plan</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Elige la zona del cuerpo, selecciona hasta 12 movimientos y ajusta la dosis y cuántas veces al día debe hacerlos. Indica cuándo quieres recibir una alerta: dolor de 7 o más, un aumento de 3 puntos o 3 días sin informe. Puedes cambiar cada número. Confirma que evaluaste al paciente y firma.</p></div>
+<p class="porque"><span>Por qué</span> La indicación es tuya. La app sugiere la dosis de los folletos, pero la decisión la toma quien examinó al paciente.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>El paciente recibe y acepta el plan</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Muestra el código QR en la consulta o envía el enlace por WhatsApp.</p></div>
+<div class="quem"><span class="tag">El paciente</span><p>Abre el plan en su celular, lo lee con tu nombre y acepta registrar el dolor ahí.</p></div>
+<p class="porque"><span>Por qué</span> No tiene que instalar nada ni crear una cuenta. El plan viene en el mismo enlace.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>Hace los movimientos y anota cómo se siente cada día</h3></header>
+<div class="quem"><span class="tag">El paciente</span><p>Ve una animación de cada movimiento y marca cuáles hizo. Selecciona su nivel de dolor de 0 a 10 e indica si apareció alguna señal de alerta.</p></div>
+<div class="quem"><span class="tag prog">La app</span><p>Si el dolor llega al límite que fijaste o el paciente marca una señal de alerta, la app le indica que deje de hacer los movimientos ese día. Le explica cuándo necesita atención de urgencia (192, SAMU) y le pide que envíe el informe.</p></div>
+<p class="porque"><span>Por qué</span> Las indicaciones quedan en el plan y el paciente puede consultarlas sin tener que recordar lo que le dijiste en la consulta.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>Llega el informe y se actualiza el panel</h3></header>
+<div class="quem"><span class="tag">El paciente</span><p>Toca "Enviar relatório pelo WhatsApp" en el momento acordado o cuando se lo pide la app.</p></div>
+<div class="quem"><span class="tag">Tú</span><p>Toca el enlace del mensaje. El panel abre la ficha del paciente y actualiza los números, las alertas y la gráfica del dolor.</p></div>
+<p class="porque"><span>Por qué</span> Puedes ver quién necesita atención primero sin leer el diario de cada paciente.</p>
+</article>
+</div>
+</div></section>
+
+
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">Las 3 partes</p>
+<h2>El plan, el diario y el panel: qué hace cada parte</h2>
+<p class="sub">Las animaciones usan el dibujo, el código QR y el gráfico que genera Onde Dói DR con los pacientes ficticios que vienen como ejemplo en el panel.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan cena-p" data-cena="6"><div class="ctl"><span>Un plan nuevo en la consulta</span><button data-btn="" type="button">Pausar</button></div>
+<div class="cp-form">
+<p class="cp-reg">Zona lumbar</p>
+<p class="cp-mov" data-at="1"><i>✓</i><b>Puente</b><em>de 1 a 20 repeticiones, 2 veces al día</em></p>
+<p class="cp-mov" data-at="2"><i>✓</i><b>Rodilla al pecho</b><em>1 vez al día</em></p>
+<p class="cp-lim" data-at="3"><span>Avisa si el dolor es ≥ 7</span><span>El dolor sube 3 puntos</span><span>3 días sin informe</span></p>
+<p class="cp-ass" data-at="4"><i>✓</i>Evalué a este paciente y le indico estos movimientos. Dra. Exemplo, CREFITO-0 000000-F</p>
+</div>
+<div class="cp-qr" data-at="5"><img alt="Código QR de un plan de ejemplo" height="248" src="../assets/cena-qr.svg" width="248"/><p>Plan listo con código QR y enlace</p></div>
+</div>
+<div class="jl-txt">
+<p class="num">Parte 1 · contigo</p>
+<h3>El plan</h3>
+<p class="bom">Los movimientos que hará el paciente, con tu firma.</p>
+<p>Hay 16 movimientos para 8 zonas del cuerpo (cuello, hombro, espalda, zona lumbar, cadera, rodilla, tobillo y muñeca). Cada movimiento indica su fuente: folletos del NHS (el servicio público de salud de Inglaterra), de Versus Arthritis o de la AAOS (Academia Estadounidense de Cirujanos Ortopédicos). Puedes ajustar la dosis, escribir una indicación y fijar los límites de alerta. Si haces cambios más adelante, se crea una nueva versión del plan con su propio enlace.</p>
+<p class="analogia"><b>Como en el día a día:</b> es la hoja de ejercicios que entregabas en papel, ahora con tu sello, tus reglas de alerta y una forma de que el paciente te envíe su informe.</p>
+<ul class="chips"><li>hasta 12 movimientos</li><li>dosis y veces al día</li><li>límites de alerta</li><li>nombre y registro profesional</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan cena-d" data-cena="6" data-ms="900"><div class="ctl"><span>El diario en el celular del paciente</span><button data-btn="" type="button">Pausar</button></div>
+<div class="cd-des"><img alt="Dibujo del puente: el paciente empieza acostado boca arriba, con la cadera apoyada en el piso" height="300" src="../assets/cena-ponte-0.svg" width="400"/><img alt="" class="pose pose1" data-at="2" height="300" src="../assets/cena-ponte-1.svg" width="400"/><img alt="" class="pose pose2" data-at="3" height="300" src="../assets/cena-ponte-2.svg" width="400"/></div>
+<p class="cd-dia" data-at="4"><b class="ok">3</b><span>Lunes: dolor de 3 sobre 10. Hizo 2 de 2 movimientos</span></p>
+<p class="cd-dia" data-at="5"><b class="ruim">8</b><span>Martes: dolor de 8 sobre 10. Marcó una señal de alerta</span></p>
+<div class="cd-pare" data-at="6"><b>No hagas los movimientos hoy</b><span>En caso de urgencia, llama al 192 (SAMU). Envía el informe a tu profesional de salud ahora.</span></div>
+</div>
+<div class="jl-txt">
+<p class="num">Parte 2 · con el paciente</p>
+<h3>El diario</h3>
+<p class="bom">El paciente ve el movimiento, lo hace y registra cuánto le duele.</p>
+<p>Cada movimiento se muestra con un dibujo animado. El punto donde duele está en rojo y una flecha indica hacia dónde moverse. El paciente marca qué movimientos hizo, elige cuánto le duele en una escala de 0 a 10 y revisa la lista de señales de alerta, tanto las generales como las de las zonas del plan. Si el dolor alcanza el límite o el paciente marca una señal, la aplicación le indica que pare por ese día y envíe el informe. También puede descargar un recordatorio diario para el calendario del celular.</p>
+<p class="analogia"><b>Como en el día a día:</b> es como la libreta donde el paciente anota su nivel de azúcar en sangre y que lleva a la consulta. Aquí también ve cómo hacer el movimiento y recibe un aviso si debe parar.</p>
+<ul class="chips"><li>dibujo animado</li><li>dolor de 0 a 10</li><li>señales de alerta</li><li>recordatorio en el calendario</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan cena-n" data-cena="5"><div class="ctl"><span>El panel cuando llega el informe</span><button data-btn="" type="button">Pausar</button></div>
+<p class="cn-msg" data-at="1"><b>WhatsApp</b>Informe de Bruno Exemplo. Toca para abrir</p>
+<div class="cn-nums" data-at="2"><p class="v"><b>2</b>con alerta roja</p><p class="a"><b>1</b>sin informe a tiempo</p><p><b>4</b>en seguimiento</p><p><b>66%</b>de los movimientos realizados</p><p><b>4,8</b>dolor promedio</p></div>
+<div class="cn-alerta" data-at="3"><span class="pil">Alerta</span><b>Bruno Exemplo</b><span class="t">Dolor de 8 sobre 10 (límite de 7) · el dolor subió 4 puntos desde el inicio (de 4 a 8)</span></div>
+<div class="cn-graf" data-at="4"><img alt="Gráfico de Bruno Exemplo: el dolor sube de 4 a 8 y supera la línea del límite" height="120" src="../assets/cena-grafico.svg" width="320"/></div>
+<p class="cn-ciente" data-at="5"><span>Abrir</span><span class="c">Ciente</span></p>
+</div>
+<div class="jl-txt">
+<p class="num">Parte 3 · contigo</p>
+<h3>El panel</h3>
+<p class="bom">Primero ves a los pacientes que necesitan tu atención.</p>
+<p>Arriba ves cinco datos: cuántos pacientes tienen una alerta roja, cuántos no enviaron el informe a tiempo, cuántos están en seguimiento, qué porcentaje de los movimientos se hizo en los últimos 7 días y cuál fue el dolor promedio. Debajo, la lista "Precisa de você" muestra el motivo de cada alerta. Para cada paciente puedes ver el gráfico del dolor y el registro diario. Al tocar "Ciente", se quita la alerta que ya revisaste. Si el problema se registra otro día, aparece otra alerta.</p>
+<p class="analogia"><b>Como en el día a día:</b> es como el tablero de enfermería que marca las camas en rojo y amarillo, pero para pacientes que están en casa.</p>
+<ul class="chips"><li>5 datos arriba</li><li>"Precisa de você"</li><li>gráfico del dolor</li><li>copia de seguridad</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>El plan</th><th>El diario</th><th>El panel</th></tr></thead>
+<tbody>
+<tr><th>Quién lo usa</th><td>tú, en la consulta</td><td>el paciente, todos los días</td><td>tú, cuando llega el informe</td></tr>
+<tr><th>Dónde está</th><td>en el enlace y en el código QR</td><td>en el celular del paciente</td><td>en el navegador de tu computadora</td></tr>
+<tr><th>Qué muestra</th><td>movimientos, dosis, límites y tu firma</td><td>dibujos, escala del dolor, señales de alerta y aviso de cuándo parar</td><td>datos, alertas, gráfico y registro diario</td></tr>
+<tr><th>Qué obtienes</th><td>el enlace para el paciente</td><td>el informe, solo cuando el paciente toca "enviar"</td><td>la copia de seguridad, cuando la descargas</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Preguntas importantes</p>
+<h2>Tres preguntas antes de usar la app con tus pacientes</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>¿Cómo me entero si el paciente empeora?</h3>
+<div class="q-cab"><figure class="q-img"><img alt="Un hombre en casa se lleva una mano a la espalda y envía un mensaje desde el celular" height="507" loading="lazy" src="../assets/q-relatorio.jpg" width="760"/></figure>
+<p class="sub">Por el informe que te envía. No hay un servidor que te avise automáticamente. La app le pide al paciente que envíe el informe en el momento indicado.</p></div>
+<div class="duas">
+<div class="bloco">
+<h3>Qué hace la app del paciente</h3>
+<ul class="lista sim">
+<li><div><strong>Le indica cuándo parar.</strong><span>Si el dolor llega al límite que marcaste o aparece una señal de alerta, la app oculta la lista de movimientos y muestra un aviso.</span></div></li>
+<li><div><strong>Indica cuándo es una urgencia.</strong><span>Si tienes dolor de pecho, falta de aire, pérdida de fuerza, adormecimiento en las partes íntimas, cambios al orinar o evacuar, o dolor fuerte tras una caída, llama al 192 (SAMU) o ve a urgencias.</span></div></li>
+<li><div><strong>Pide el informe.</strong><span>«Tu fisioterapeuta solo se entera si envías el informe», con el botón de WhatsApp al lado.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Qué hace tu panel</h3>
+<ul class="lista sim">
+<li><div><strong>Marca en rojo</strong><span> si hay una señal de alerta, si el dolor llega al límite o si aumentó desde el inicio.</span></div></li>
+<li><div><strong>Marca en amarillo</strong><span> si han pasado días sin recibir el informe o si el paciente hizo menos de la mitad de los movimientos de la semana.</span></div></li>
+<li><div><strong>Te recuerda a quién contactar.</strong><span>Cuando veas «sin informe a tiempo», envíale un mensaje al paciente.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> es como cuando el paciente llama al consultorio y ya tiene anotados el nivel de dolor, los movimientos que hizo y las señales que notó.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>¿Dónde se guardan los datos de los pacientes?</h3>
+<div class="q-cab"><figure class="q-img"><img alt="Un fisioterapeuta conecta una memoria USB a la computadora portátil para guardar una copia" height="507" loading="lazy" src="../assets/q-dados.jpg" width="760"/></figure>
+<p class="sub">En dos dispositivos, sin pasar por un servidor. El enlace contiene el plan. El diario se guarda en el celular del paciente y el panel, en el navegador de tu computadora.</p></div>
+<div class="duas">
+<div class="bloco">
+<h3>Qué garantiza esto</h3>
+<ul class="lista sim">
+<li><div><strong>El paciente decide cuándo compartir sus datos.</strong><span>El diario solo sale del celular cuando el paciente envía el informe.</span></div></li>
+<li><div><strong>Sin cuenta ni contraseña.</strong><span>La app funciona sin registro. La lista de tus pacientes queda en tu computadora.</span></div></li>
+<li><div><strong>El enlace muestra los datos como texto.</strong><span>Si un nombre o un mensaje contiene código, la app lo muestra como texto común.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Qué cuidados te corresponden</h3>
+<ul class="lista">
+<li><div><strong>Descarga la copia de seguridad.</strong><span>Si borras los datos del navegador, pierdes el panel. La copia también te permite trasladar el panel a otra computadora.</span></div></li>
+<li><div><strong>Guarda la copia en un lugar seguro.</strong><span>El archivo contiene datos de salud de tus pacientes.</span></div></li>
+<li><div><strong>Consulta las reglas de tu colegio profesional.</strong><span>Antes de dar indicaciones a distancia, revisa qué requisitos debes cumplir.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> es como el archivador de papel del consultorio. Tú lo guardas y haces la copia.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>3</span>¿De dónde salen los movimientos y quién los revisa?</h3>
+<div class="q-cab"><figure class="q-img"><img alt="Un fisioterapeuta le muestra a un paciente un folleto con dibujos de estiramientos" height="507" loading="lazy" src="../assets/q-fontes.jpg" width="760"/></figure>
+<p class="sub">Salen de folletos para pacientes publicados por servicios de salud. La fuente aparece junto a cada movimiento. Tras evaluar al paciente, tú decides qué movimientos indicar.</p></div>
+<div class="duas">
+<div class="bloco">
+<h3>Qué aportan las fuentes</h3>
+<ul class="lista sim">
+<li><div><strong>Los 16 movimientos y la dosis sugerida.</strong><span>NHS, Versus Arthritis y AAOS OrthoInfo, con un enlace a cada folleto.</span></div></li>
+<li><div><strong>Las señales de alerta de cada zona.</strong><span>Páginas del NHS sobre cuello, hombro, espalda, ciática, cadera, rodilla, tobillo y muñeca.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Qué define la app y qué te toca revisar</h3>
+<ul class="lista">
+<li><div><strong>Los límites de alerta son un punto de partida.</strong><span>La app propone un nivel de dolor de 7, un aumento de 3 puntos y un plazo de 3 días. Estos valores se definieron para la app y no provienen de una guía clínica. Ajústalos en cada plan.</span></div></li>
+<li><div><strong>Ningún fisioterapeuta ha revisado el conjunto.</strong><span>Algunos folletos están pensados para personas con artritis o que se recuperan de una lesión.</span></div></li>
+<li><div><strong>Revisa estos movimientos antes de indicarlos.</strong><span>Si la persona tiene una prótesis de cadera, revisa la figura 4 y el movimiento de llevar la rodilla al hombro opuesto. Durante el embarazo, revisa el puente y el movimiento de llevar la rodilla al pecho.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> es como el folleto de un medicamento, que indica la dosis habitual. Tú decides qué dosis le corresponde a tu paciente.</p>
+</div>
+</div></section>
+
+
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de usar</p>
+<h2>Qué necesitas y qué no promete Onde Dói DR</h2>
+<p class="sub"><strong>¿Quieres ver cómo funciona antes de usarlo con alguien?</strong> En el panel, toca "Ver com pacientes de exemplo". Verás a cuatro pacientes ficticios con alertas.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Necesitas</h3>
+<ul class="lista sim">
+<li><div><strong>Un navegador en tu computadora o celular.</strong><span>El panel se abre en la dirección del proyecto. Usa siempre el mismo navegador, porque ahí se guardan los datos de tus pacientes.</span></div></li>
+<li><div><strong>WhatsApp para ti y para el paciente.</strong><span>Agrega tu número al perfil para recibir los informes. Sin WhatsApp, el paciente copia el enlace del informe y lo pegas en el panel.</span></div></li>
+<li><div><strong>Tu nombre y tu número de registro profesional.</strong><span>El paciente los ve en el plan. El número de registro profesional es opcional en la app.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Onde Dói DR no promete</h3>
+<ul class="lista">
+<li><div><strong>Enviarte avisos automáticos.</strong><span>Ves lo que envió el paciente y cuándo lo envió.</span></div></li>
+<li><div><strong>Dar diagnósticos o indicar movimientos.</strong><span>El programa organiza tus indicaciones. La evaluación queda a tu cargo.</span></div></li>
+<li><div><strong>Guardar los datos por ti.</strong><span>El programa funciona sin servidor. La copia de seguridad se hace a mano.</span></div></li>
+<li><div><strong>Funcionar en otro idioma.</strong><span>Las pantallas del panel y del paciente están en portugués y muestran el número de emergencias de Brasil (192).</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">En la práctica</p>
+<h2>Empieza hoy en tres pasos</h2>
+<ol class="tres">
+<li><p>Abre el <a href="https://inematds.github.io/onde-doi-dr/app/profissional/" target="_blank" rel="noopener">panel del profesional</a> y completa tu perfil: nombre, número de registro y WhatsApp.</p></li>
+<li><p>Toca "Ver com pacientes de exemplo" y abre uno de los perfiles para ver las alertas, el gráfico y el seguimiento diario. Luego toca "Tirar os exemplos".</p></li>
+<li><p>En la próxima consulta, toca "Novo paciente", prepara el plan, fírmalo y muestra el código QR. Acuerda con el paciente cuándo te enviará el informe.</p></li>
+</ol>
+<p class="sub">¿Quieres saber primero qué hace el sistema y cuáles son sus límites? Pega esta instrucción en Claude, ChatGPT o la IA que uses:</p>
+<div class="pedido">
+<div class="pedido-barra">
+<p>El texto es para la IA. Basta con copiarlo.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar la instrucción</span></button>
+</div>
+<pre id="pedidoTxt">Lee el repositorio https://github.com/inematds/onde-doi-dr (el README, el FONTES.md, el ROADMAP.md y la carpeta app). Explícame en palabras sencillas cómo usaría este sistema un médico o fisioterapeuta con sus pacientes, qué hace el sistema y cuáles son sus límites. No instales ni cambies nada sin mi permiso.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>¿Solo quieres usarlo sin instalar nada?</h3><p class="mut">Abre el <a href="https://inematds.github.io/onde-doi-dr/app/profissional/" target="_blank" rel="noopener">panel</a> en el navegador. El paciente abre el plan con el enlace o el código QR que le des.</p></div>
+<div class="bloco"><h3>¿Dónde se descarga?</h3><p class="mut">Se usa desde el navegador. El código está en el repositorio <a href="https://github.com/inematds/onde-doi-dr" target="_blank" rel="noopener">github.com/inematds/onde-doi-dr</a>.</p></div>
+<div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">Los comandos, los archivos, las reglas de alerta y las pruebas están en el <a href="https://github.com/inematds/onde-doi-dr/blob/main/README.es.md" target="_blank" rel="noopener">README</a>. Las fuentes de cada movimiento están en <a href="https://github.com/inematds/onde-doi-dr/blob/main/FONTES.md" target="_blank" rel="noopener">FONTES.md</a>.</p></div>
+</div>
+</div></div></section>
+
+
+
+<section id="video"><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>Mira el proyecto en video</h2>
+</div><div class="wrap">
+
+
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM --></div></section>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>Verificado con pruebas y fuentes</h2>
+<div class="numeros">
+<div class="numero"><b>17 de 17</b><span>pruebas de las funciones principales superadas el 16 de diciembre de 2026. Se comprobó el intercambio del plan y el informe por enlace, cada alerta, la confirmación de lectura, las cifras del panel y la limpieza de los datos que llegan de fuera.</span></div>
+<div class="numero"><b>22 de 22</b><span>verificaciones de principio a fin en dos navegadores ese mismo día. Se probó todo el recorrido, desde el plan firmado hasta la importación del informe al panel, incluido el aviso para detenerte si ese día el dolor llega a 8.</span></div>
+<div class="numero"><b>16</b><span>movimientos para 8 zonas del cuerpo, cada uno con su folleto original (NHS, Versus Arthritis, AAOS).</span></div>
+<div class="numero"><b>0</b><span>servidores. El plan viaja en el enlace, el diario se guarda en tu celular y el panel queda en tu navegador.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">En <a href="https://github.com/inematds/onde-doi-dr/blob/main/FONTES.md" target="_blank" rel="noopener">FONTES.md</a> encontrarás el enlace a cada folleto. Las pruebas están en la carpeta tests del repositorio.</p>
+</div></section>
+
+
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Preguntas</p>
+<h2>Preguntas antes de empezar</h2>
+<div class="faq">
+<details><summary>¿Necesito saber programar?</summary><p>No. Abre el panel en el navegador, completa el perfil y toca "Novo paciente". El paciente solo tiene que abrir el enlace.</p></details>
+<details><summary>¿Cuesta algo?</summary><p>No. Es gratis para la comunidad, sin registro ni plan de pago. Cada quien envía el informe desde su propio WhatsApp.</p></details>
+<details><summary>¿El paciente necesita instalar una app?</summary><p>No. El plan se abre en el navegador del celular. El diario queda guardado en ese mismo celular y navegador.</p></details>
+<details><summary>¿Y si cambio el plan después?</summary><p>Abre la ficha del paciente y toca "Ajustar o plano". Se genera una versión con un enlace y un código QR nuevos. Envíale la versión al paciente para que la acepte.</p></details>
+<details><summary>¿Puedo usar el panel en otra computadora?</summary><p>Sí. Descarga la copia de seguridad en la computadora que usas ahora y ábrela en la otra. El panel no se sincroniza solo.</p></details>
+<details><summary>El paciente mandó el informe, pero el enlace se abrió en otro navegador. ¿Qué hago?</summary><p>Copia el mensaje, abre el panel en el navegador de siempre y usa "Colar relatório".</p></details>
+<details><summary>¿Se va a automatizar?</summary><p>Es el siguiente paso y todavía está pendiente. La versión 2, en la <a href="https://github.com/inematds/onde-doi-dr/blob/main/ROADMAP.md" target="_blank" rel="noopener">hoja de ruta del proyecto</a>, prevé que el panel ajuste la dosis automáticamente según las reglas que hayas aprobado y te avise de inmediato. Para eso hace falta un servidor y revisar primero las normas de los consejos profesionales. Por ahora solo ves lo que envía el paciente.</p></details>
+</div>
+</div></div></section>
+
+
+
+<section class="fecho"><div class="wrap">
+<h2>¿Le entregarías el plan a tu paciente con un código QR?</h2>
+<p>Onde Dói DR está disponible gratis en inema.club, directamente en internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar la instrucción y empezar</a></div>
+<p class="tresv"><a href="https://inematds.github.io/onde-doi-dr/app/profissional/" target="_blank" rel="noopener">Abrir el panel</a> · <a href="https://github.com/inematds/onde-doi-dr/blob/main/ROADMAP.md" target="_blank" rel="noopener">Lo que viene después</a> · <a href="https://github.com/inematds/onde-doi-dr" target="_blank" rel="noopener">El proyecto en GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Pie de página">
+    <span>Onde Dói DR · kit de INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/onde-doi-dr" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema oscuro", "copiado": "Copiado", "avisoCopiado": "Instrucción copiada.", "selecione": "Selecciona el texto y copia", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='onde-doi-dr-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>

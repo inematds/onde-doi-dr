@@ -2,7 +2,7 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-<!-- BANNER -->
+[![Onde Dói DR](guia/assets/banner.jpg)](https://inematds.github.io/onde-doi-dr/guia/)
 
 ## O que é
 
