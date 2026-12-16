@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Meu plano de movimentos · Onde Dói DR</title>
+<meta name="description" content="O plano de movimentos que o seu médico ou fisioterapeuta montou para você, com o desenho de cada movimento e o diário da dor.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../comum/estilo.css">
+<style>.desenho svg{max-width:520px;width:100%;height:auto;display:block;margin:10px 0}</style>
+</head>
+<body>
+<main>
+  <p class="marca">Onde Dói DR · paciente</p>
+
+  <!-- Sem plano -->
+  <section id="vazio" hidden>
+    <h1>Seu plano de movimentos</h1>
+    <p class="sub">Esta página abre o plano que o seu médico ou fisioterapeuta mandou. Peça a ele o link ou o QR code.</p>
+    <div class="cartao">
+      <label for="colar">Já recebeu o link? Cole aqui</label>
+      <textarea id="colar" placeholder="Cole a mensagem ou o link que você recebeu"></textarea>
+      <div class="linha-botoes"><button class="forte" id="abrirColado">Abrir o plano</button></div>
+      <p class="meta" id="erroColar" role="status"></p>
+    </div>
+  </section>
+
+  <!-- Aceite -->
+  <section id="aceite" hidden>
+    <h1>Plano de movimentos para <span id="aPac"></span></h1>
+    <p class="sub" id="aPro"></p>
+    <div class="cartao">
+      <h2>O que tem no plano</h2>
+      <ul id="aMovs"></ul>
+      <p class="meta" id="aDias"></p>
+      <div id="aOriCaixa" hidden><h3 style="margin-top:14px">Orientação do profissional</h3><p id="aOri"></p></div>
+    </div>
+    <div class="cartao aviso" id="aTroca" hidden>
+      <p>Você já tem outro plano neste celular (<span id="aAntigo"></span>). Aceitar este troca o plano e apaga o diário do antigo.</p>
+    </div>
+    <div class="cartao">
+      <label class="marcar"><input type="checkbox" id="concordo">
+        <span>Entendo que estes movimentos foram indicados pelo meu profissional e não substituem a consulta. Aceito registrar
+        a minha dor neste celular. Os dados só saem daqui quando eu mesmo enviar o relatório.</span></label>
+      <div class="linha-botoes"><button class="forte" id="aceitar" disabled>Aceitar e começar</button></div>
+    </div>
+  </section>
+
+  <!-- Dia a dia -->
+  <section id="diario" hidden>
+    <div class="topo">
+      <div><h1 id="dTitulo">Hoje</h1><p class="sub" id="dSub"></p></div>
+      <span class="pilula" id="dEstado"></span>
+    </div>
+    <p class="meta" id="dAtualizado" role="status"></p>
+
+    <div class="cartao aviso" id="dFim" hidden>
+      <h2>O plano terminou</h2>
+      <p>Envie o relatório final ao seu profissional e combine com ele o próximo passo. Pode continuar registrando a dor se ele pedir.</p>
+    </div>
+
+    <div class="cartao">
+      <h2>Como está a sua dor agora?</h2>
+      <div class="regua" id="regua" role="group" aria-label="Dor de 0 a 10"></div>
+      <div class="regua-legenda"><span>0 = sem dor</span><span>10 = a pior possível</span></div>
+      <h3 style="margin-top:18px">Hoje apareceu algum destes?</h3>
+      <div id="sinais"></div>
+      <label class="marcar"><input type="checkbox" id="nenhum"><span><strong>Nenhum destes</strong></span></label>
+      <label for="nota">Quer contar algo ao profissional? (opcional)</label>
+      <textarea id="nota" maxlength="280" placeholder="Ex.: doeu mais depois de carregar peso"></textarea>
+      <p class="meta" id="salvo" role="status"></p>
+    </div>
+
+    <div class="cartao alerta" id="pare" hidden>
+      <h2>Não faça os movimentos hoje</h2>
+      <p id="pareMotivo"></p>
+      <p style="margin-top:10px">Dor no peito, falta de ar, perda de força, dormência nas partes íntimas, mudança para urinar ou evacuar, ou dor forte depois de queda ou acidente são urgência: ligue <strong>192 (SAMU)</strong> ou vá ao pronto-socorro.</p>
+      <p style="margin-top:10px">Envie o relatório ao seu profissional agora. <strong>Ele só fica sabendo se você enviar.</strong></p>
+      <div class="linha-botoes"><button class="forte enviar">Enviar relatório pelo WhatsApp</button><button class="copiar">Copiar o link do relatório</button></div>
+    </div>
+
+    <div class="cartao" id="movsCaixa">
+      <h2>Seus movimentos de hoje</h2>
+      <p class="meta">Pare se a dor aumentar ou aparecer uma dor nova.</p>
+      <div id="movs"></div>
+    </div>
+
+    <div class="cartao" id="oriCaixa" hidden>
+      <h2>Orientação do profissional</h2>
+      <p id="ori"></p>
+    </div>
+
+    <div class="cartao">
+      <h2>Enviar ao meu profissional</h2>
+      <p>O relatório leva a sua dor, os movimentos feitos e os sinais de cada dia. Mande quando ele pedir, ou se a dor piorar.</p>
+      <div class="linha-botoes"><button class="forte enviar">Enviar relatório pelo WhatsApp</button><button class="copiar">Copiar o link do relatório</button></div>
+      <p class="meta" id="envio" role="status"></p>
+    </div>
+
+    <div class="cartao">
+      <h2>Como a dor andou</h2>
+      <div id="grafico"></div>
+      <p class="meta" id="adesao"></p>
+    </div>
+
+    <div class="cartao">
+      <h2>Lembrete no celular</h2>
+      <p>Baixe um lembrete diário para o calendário do celular, na hora que for melhor para você.</p>
+      <div class="linha-botoes"><input type="time" id="hora" value="09:00" style="width:auto"><button id="lembrete">Baixar o lembrete</button></div>
+    </div>
+
+    <footer>
+      <p>Seus dados ficam só neste celular. Nada é enviado sem você tocar em enviar.</p>
+      <div class="linha-botoes"><button class="perigo" id="apagar">Apagar meus dados deste celular</button><span id="apagarConfirma" hidden><button class="perigo" id="apagarSim">Sim, apagar tudo</button> <button id="apagarNao">Cancelar</button></span></div>
+      <p style="margin-top:12px">Onde Dói DR, grátis, do <a href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>. Não é diagnóstico.</p>
+    </footer>
+  </section>
+</main>
+
+<script src="../comum/catalogo.js"></script>
+<script src="../comum/motor.js"></script>
+<script src="../comum/elo.js"></script>
+<script>
+const C = CATALOGO, M = MOTOR, E = ELO, $ = id => document.getElementById(id);
+const CHAVE = 'odr-paciente';
+const semAnimacao = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let estado = ler();          // { plano, registros, aceito, ultimoEnvio }
+let pendente = null;         // plano que chegou pelo link, esperando aceite
+let ativos = [];
+
+function ler() { try { return JSON.parse(localStorage.getItem(CHAVE)) || null; } catch { return null; } }
+function gravar() { localStorage.setItem(CHAVE, JSON.stringify(estado)); }
+function mostrarSo(id) { ['vazio', 'aceite', 'diario'].forEach(s => $(s).hidden = s !== id); }
+const movDe = id => C.movimentos.find(m => m.id === id);
+const hoje = () => E.dataISO();
+const regHoje = () => (estado.registros || []).find(r => r.d === hoje()) || { d: hoje(), dor: null, f: [], s: [], n: '' };
+
+async function receber(codigo) {
+  const plano = E.validarPlano(await E.decodificar(codigo), C);
+  history.replaceState(null, '', location.pathname);
+  if (estado && estado.plano && estado.plano.id === plano.id && estado.aceito) {
+    if (plano.versao >= estado.plano.versao) { estado.plano = plano; gravar(); $('dAtualizado').textContent = 'Seu profissional atualizou o plano.'; }
+    return abrirDiario();
+  }
+  pendente = plano;
+  abrirAceite();
+}
+
+function abrirAceite() {
+  const p = pendente;
+  $('aPac').textContent = p.pac || 'você';
+  $('aPro').textContent = p.pro.nome ? `Montado por ${p.pro.nome}${p.pro.reg ? ' (' + p.pro.reg + ')' : ''}.` : 'Montado pelo seu profissional.';
+  $('aMovs').innerHTML = p.movs.map(m => `<li><strong>${E.esc(movDe(m.id).nome)}</strong>: ${E.esc(m.dose || movDe(m.id).dose)}${m.vezes > 1 ? `, ${m.vezes} vezes ao dia` : ''}</li>`).join('');
+  $('aDias').textContent = `Durante ${p.dias} dias, a partir de ${E.dataBR(p.inicio)}.`;
+  $('aOriCaixa').hidden = !p.ori; $('aOri').textContent = p.ori;
+  const troca = estado && estado.plano && estado.aceito && estado.plano.id !== p.id;
+  $('aTroca').hidden = !troca;
+  if (troca) $('aAntigo').textContent = estado.plano.pro.nome || 'outro profissional';
+  $('concordo').checked = false; $('aceitar').disabled = true;
+  mostrarSo('aceite');
+}
+$('concordo').onchange = () => { $('aceitar').disabled = !$('concordo').checked; };
+$('aceitar').onclick = () => {
+  estado = { plano: pendente, registros: [], aceito: new Date().toISOString(), ultimoEnvio: null };
+  pendente = null; gravar(); abrirDiario();
+};
+
+function abrirDiario() {
+  mostrarSo('diario');
+  const p = estado.plano, a = E.avaliar(p, estado.registros, hoje());
+  $('dTitulo').textContent = a.dia < 1 ? `Começa em ${E.dataBR(p.inicio)}` : a.ativo ? `Hoje: dia ${a.dia} de ${p.dias}` : 'Plano encerrado';
+  $('dSub').textContent = `Plano de ${p.pro.nome || 'seu profissional'}${p.pro.reg ? ' (' + p.pro.reg + ')' : ''} para ${p.pac || 'você'}.`;
+  $('dFim').hidden = a.dia <= p.dias;
+  $('oriCaixa').hidden = !p.ori; $('ori').textContent = p.ori;
+  // régua
+  $('regua').innerHTML = '';
+  for (let v = 0; v <= 10; v++) {
+    const b = document.createElement('button'); b.textContent = v; b.setAttribute('aria-label', 'Dor ' + v);
+    b.onclick = () => salvar({ dor: v }); $('regua').appendChild(b);
+  }
+  // sinais
+  $('sinais').innerHTML = '';
+  E.sinaisDoPlano(p, C).forEach((s, i) => {
+    const l = document.createElement('label'); l.className = 'marcar';
+    l.innerHTML = `<input type="checkbox" data-sinal="${i}"><span></span>`; l.querySelector('span').textContent = s;
+    l.querySelector('input').onchange = () => {
+      const r = regHoje();
+      const lista = [...$('sinais').querySelectorAll('input:checked')].map(x => x.parentNode.querySelector('span').textContent);
+      $('nenhum').checked = false; salvar({ s: lista }); void r;
+    };
+    $('sinais').appendChild(l);
+  });
+  $('nenhum').onchange = () => { if ($('nenhum').checked) { $('sinais').querySelectorAll('input').forEach(x => x.checked = false); salvar({ s: [] }); } };
+  $('nota').onchange = () => salvar({ n: $('nota').value });
+  montarMovs();
+  atualizar();
+}
+
+function salvar(parcial) {
+  const r = Object.assign({}, regHoje(), parcial);
+  estado.registros = E.registrar(estado.registros || [], r, estado.plano);
+  gravar();
+  $('salvo').textContent = 'Guardado neste celular.';
+  atualizar();
+}
+
+function atualizar() {
+  const p = estado.plano, r = regHoje(), a = E.avaliar(p, estado.registros, hoje());
+  [...$('regua').children].forEach((b, v) => b.setAttribute('aria-pressed', String(r.dor === v)));
+  const marcados = new Set(r.s);
+  $('sinais').querySelectorAll('input').forEach(x => { x.checked = marcados.has(x.parentNode.querySelector('span').textContent); });
+  if (document.activeElement !== $('nota')) $('nota').value = r.n || '';
+  // Parar hoje: sinal marcado hoje ou dor no limite do profissional.
+  const motivo = r.s.length ? `Você marcou: ${r.s.join('; ')}.` : (r.dor !== null && r.dor >= p.lim.dor ? `Sua dor está em ${r.dor}, no limite que o seu profissional marcou (${p.lim.dor}) ou acima.` : '');
+  $('pare').hidden = !motivo; $('pareMotivo').textContent = motivo;
+  $('movsCaixa').hidden = !!motivo || !a.ativo;
+  const est = $('dEstado');
+  est.className = 'pilula ' + (motivo ? 'vermelho' : r.dor === null ? 'amarelo' : 'verde');
+  est.textContent = motivo ? 'Pare hoje' : r.dor === null ? 'Falta registrar a dor' : 'Dor registrada hoje';
+  document.querySelectorAll('.fiz').forEach(b => {
+    const feito = r.f.includes(b.dataset.id);
+    b.setAttribute('aria-pressed', String(feito)); b.textContent = feito ? 'Feito hoje ✓' : 'Marcar como feito';
+  });
+  $('grafico').innerHTML = E.graficoDor(a.serie, p);
+  $('adesao').textContent = a.adesao === null ? 'Ainda sem dias completos.' : `Você fez ${a.adesao}% dos movimentos nos últimos 7 dias.`;
+  $('envio').textContent = estado.ultimoEnvio ? `Último relatório preparado em ${new Date(estado.ultimoEnvio).toLocaleString('pt-BR')}.` : 'Nenhum relatório enviado ainda.';
+}
+
+function montarMovs() {
+  const caixa = $('movs'); caixa.innerHTML = ''; ativos = [];
+  estado.plano.movs.forEach(pm => {
+    const m = movDe(pm.id);
+    const s = document.createElement('article'); s.className = 'mov';
+    s.innerHTML = `<h3></h3><div class="desenho"></div><ol>${m.passos.map(x => `<li>${E.esc(x)}</li>`).join('')}</ol>
+      <p><strong>Quanto:</strong> <span class="dose"></span></p><p><strong>Evite:</strong> ${E.esc(m.evite)}</p>
+      <div class="linha-botoes"><button class="forte fiz" data-id="${m.id}">Marcar como feito</button>
+      <button class="pausa">${semAnimacao ? 'Animar' : 'Pausar'}</button>
+      ${m.segurar < 5 ? '' : `<button class="contar">Contar ${m.segurar} s</button>`}<span class="tempo" aria-live="polite"></span></div>
+      <p class="meta">Fonte do movimento: <a href="${E.esc(m.fonte[1])}" target="_blank" rel="noopener">${E.esc(m.fonte[0])}</a></p>`;
+    s.querySelector('h3').textContent = m.nome;
+    s.querySelector('.dose').textContent = (pm.dose || m.dose) + (pm.vezes > 1 ? `, ${pm.vezes} vezes ao dia` : '');
+    caixa.appendChild(s);
+    const item = { m, alvo: s.querySelector('.desenho'), rodando: !semAnimacao, tempo: semAnimacao ? 0.5 : 0 };
+    ativos.push(item); desenhar(item);
+    s.querySelector('.fiz').onclick = () => {
+      const r = regHoje(), f = new Set(r.f);
+      f.has(m.id) ? f.delete(m.id) : f.add(m.id);
+      salvar({ f: [...f] });
+    };
+    const pausa = s.querySelector('.pausa');
+    pausa.onclick = () => { item.rodando = !item.rodando; pausa.textContent = item.rodando ? 'Pausar' : 'Animar'; };
+    const contar = s.querySelector('.contar');
+    let relogio;
+    if (contar) contar.onclick = () => {
+      let falta = m.segurar; const t = s.querySelector('.tempo');
+      clearInterval(relogio); t.textContent = falta + ' s';
+      relogio = setInterval(() => { falta--; t.textContent = falta > 0 ? falta + ' s' : 'Pronto'; if (falta <= 0) clearInterval(relogio); }, 1000);
+    };
+  });
+}
+const desenhar = it => { it.alvo.innerHTML = M.svgParado(it.m, it.tempo); };
+let antes = 0;
+(function ciclo(agora) {
+  if (agora && agora - antes > 40) {
+    const passo = Math.min(agora - antes, 100) / 6000; antes = agora;
+    for (const it of ativos) if (it.rodando) { it.tempo = (it.tempo + passo) % 1; desenhar(it); }
+  }
+  requestAnimationFrame(ciclo);
+})();
+
+async function linkRelatorio() {
+  const codigo = await E.codificar(E.montarRelatorio(estado.plano, estado.registros || []));
+  return new URL('../profissional/#r=' + codigo, location.href).href;
+}
+document.querySelectorAll('.enviar').forEach(b => b.onclick = async () => {
+  const link = await linkRelatorio(), p = estado.plano, r = regHoje();
+  const texto = `Relatório do Onde Dói DR de ${p.pac || 'paciente'} (dia ${E.avaliar(p, estado.registros, hoje()).dia} de ${p.dias}`
+    + (r.dor !== null ? `, dor hoje ${r.dor}/10` : '') + (r.s.length ? ', COM SINAL DE ALERTA' : '') + `). Abra para ver no seu painel: ${link}`;
+  estado.ultimoEnvio = new Date().toISOString(); gravar();
+  window.open(E.linkWhats(p.pro.whats, texto), '_blank', 'noopener');
+  atualizar();
+  $('envio').textContent = 'Abrimos o WhatsApp. O profissional só recebe quando você tocar em enviar lá.';
+});
+document.querySelectorAll('.copiar').forEach(b => b.onclick = async () => {
+  const link = await linkRelatorio();
+  try { await navigator.clipboard.writeText(link); b.textContent = 'Link copiado'; } catch { b.textContent = 'Não deu para copiar'; }
+  estado.ultimoEnvio = new Date().toISOString(); gravar(); atualizar();
+});
+$('lembrete').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([E.lembreteICS(estado.plano, $('hora').value)], { type: 'text/calendar' }));
+  a.download = 'lembrete-onde-doi-dr.ics'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$('apagar').onclick = () => { $('apagarConfirma').hidden = false; };
+$('apagarNao').onclick = () => { $('apagarConfirma').hidden = true; };
+$('apagarSim').onclick = () => { localStorage.removeItem(CHAVE); estado = null; ativos = []; mostrarSo('vazio'); };
+$('abrirColado').onclick = async () => {
+  const c = E.extrairCodigo($('colar').value, 'p');
+  $('erroColar').textContent = '';
+  if (!c) { $('erroColar').textContent = 'Não achei um plano nesse texto. Confira se colou a mensagem inteira.'; return; }
+  try { await receber(c); } catch (e) { $('erroColar').textContent = 'Não deu para abrir: ' + e.message; }
+};
+
+window.addEventListener('hashchange', async () => {
+  const c = E.extrairCodigo(location.hash, 'p');
+  if (c) try { estado = ler(); await receber(c); } catch (e) { $('dAtualizado').textContent = 'O link não abriu: ' + e.message; }
+});
+(async function iniciar() {
+  const c = E.extrairCodigo(location.hash, 'p');
+  if (c) {
+    try { return await receber(c); }
+    catch (e) { mostrarSo('vazio'); $('erroColar').textContent = 'O link não abriu: ' + e.message + ' Peça outro ao seu profissional.'; return; }
+  }
+  if (estado && estado.aceito && estado.plano) return abrirDiario();
+  mostrarSo('vazio');
+})();
+</script>
+</body>
+</html>

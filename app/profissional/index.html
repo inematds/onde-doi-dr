@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Painel do profissional · Onde Dói DR</title>
+<meta name="description" content="Painel grátis para médico e fisioterapeuta: monte o plano de movimentos do paciente, mande por link ou QR e acompanhe dor, adesão e alertas.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../comum/estilo.css">
+<style>
+.movs-escolha{display:grid;gap:10px;margin-top:8px}
+.movs-escolha .item{border:1px solid var(--linha);border-radius:12px;padding:12px}
+.movs-escolha .item.marcado{border-color:var(--amarelo)}
+.movs-escolha .ajuste{display:grid;grid-template-columns:1fr 150px;gap:8px;margin-top:8px}
+.alerta-item{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--linha);padding:12px 0}
+.alerta-item:first-child{border-top:0}
+.limites{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.clicavel{cursor:pointer}
+.clicavel:hover td{background:var(--cartao2)}
+.mini{width:110px}
+@media (max-width:620px){.movs-escolha .ajuste{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="largo">
+  <div class="topo">
+    <div>
+      <p class="marca">Onde Dói DR · profissional</p>
+      <h1>Seus pacientes</h1>
+      <p class="sub" id="quem">Monte o plano, mande por link ou QR e acompanhe a dor e os alertas.</p>
+    </div>
+    <div class="linha-botoes">
+      <button class="forte" id="btNovo">Novo paciente</button>
+      <button id="btImportar">Colar relatório</button>
+      <button id="btPerfil">Meu perfil</button>
+    </div>
+  </div>
+  <p class="meta" id="recado" role="status" aria-live="polite"></p>
+
+  <!-- Perfil -->
+  <section class="cartao" id="perfil" hidden>
+    <h2>Quem assina os planos</h2>
+    <p class="meta">Seu nome e registro aparecem para o paciente. O WhatsApp é para onde ele manda o relatório.</p>
+    <label for="pNome">Seu nome, como o paciente conhece</label><input type="text" id="pNome" maxlength="80" placeholder="Ex.: Dra. Fulana de Tal">
+    <label for="pReg">Registro profissional (opcional)</label><input type="text" id="pReg" maxlength="40" placeholder="Ex.: CRM-SP 000000 ou CREFITO-3 000000-F">
+    <label for="pWhats">WhatsApp para receber os relatórios, com DDD</label><input type="tel" id="pWhats" maxlength="20" placeholder="Ex.: 11 99999-0000">
+    <div class="linha-botoes"><button class="forte" id="pSalvar">Salvar</button><button id="pFechar">Fechar</button></div>
+  </section>
+
+  <!-- Colar relatório -->
+  <section class="cartao" id="importar" hidden>
+    <h2>Colar um relatório</h2>
+    <p class="meta">Quando o paciente manda o relatório pelo WhatsApp, basta tocar no link. Se abrir em outro navegador, copie a mensagem e cole aqui.</p>
+    <textarea id="iTexto" placeholder="Cole a mensagem ou o link do relatório"></textarea>
+    <div class="linha-botoes"><button class="forte" id="iOk">Importar</button><button id="iFechar">Fechar</button></div>
+  </section>
+
+  <!-- Painel -->
+  <section id="painel">
+    <div class="numeros" id="numeros"></div>
+    <div class="cartao" id="atencaoCaixa">
+      <h2>Precisa de você</h2>
+      <div id="atencao"></div>
+    </div>
+    <div class="cartao">
+      <h2>Pacientes acompanhados</h2>
+      <div class="tabela"><table>
+        <thead><tr><th>Paciente</th><th>Dia</th><th>Última dor</th><th>Fez (7 dias)</th><th>Último relatório</th><th>Situação</th></tr></thead>
+        <tbody id="lista"></tbody>
+      </table></div>
+      <p class="meta" id="listaVazia"></p>
+    </div>
+    <div class="cartao">
+      <h2>Seus dados ficam neste navegador</h2>
+      <p>Não há servidor: pacientes, planos e relatórios ficam só aqui. Para usar em outro computador ou não perder nada, baixe a cópia de segurança de vez em quando.</p>
+      <div class="linha-botoes">
+        <button id="btBaixar">Baixar cópia de segurança</button>
+        <label class="botao" for="arquivo" style="margin:0">Abrir cópia de segurança</label><input type="file" id="arquivo" accept="application/json,.json" hidden>
+        <button id="btExemplo">Ver com pacientes de exemplo</button>
+        <button id="btTiraExemplo" hidden>Tirar os exemplos</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Plano: novo ou editar -->
+  <section id="plano" hidden>
+    <div class="cartao">
+      <h2 id="plTitulo">Novo plano</h2>
+      <label for="plPac">Nome ou apelido do paciente</label><input type="text" id="plPac" maxlength="60" placeholder="Como o paciente vai se reconhecer">
+      <label for="plWhats">WhatsApp do paciente (opcional, fica só neste navegador)</label><input type="tel" id="plWhats" maxlength="20" placeholder="Para mandar o link direto">
+      <div class="limites">
+        <div><label for="plInicio">Começa em</label><input type="text" id="plInicio" placeholder="AAAA-MM-DD"></div>
+        <div><label for="plDias">Dura quantos dias</label><input type="number" id="plDias" min="1" max="120" value="28"></div>
+      </div>
+      <h3 style="margin-top:18px">Movimentos</h3>
+      <p class="meta">Escolha a região, marque os movimentos e ajuste a dose. Até 12 movimentos.</p>
+      <div class="linha-botoes" id="plRegioes"></div>
+      <div class="movs-escolha" id="plMovs"></div>
+      <h3 style="margin-top:18px">Quando avisar você</h3>
+      <div class="limites">
+        <div><label for="limDor">Dor igual ou acima de (0 a 10)</label><input type="number" id="limDor" min="3" max="10"></div>
+        <div><label for="limSubida">Dor subiu quantos pontos desde o começo</label><input type="number" id="limSubida" min="1" max="10"></div>
+        <div><label for="limSem">Dias sem relatório</label><input type="number" id="limSem" min="1" max="30"></div>
+      </div>
+      <p class="meta">Com dor no limite ou sinal de alerta marcado, o app do paciente manda parar os movimentos naquele dia e enviar o relatório.</p>
+      <label for="plOri">Orientação para o paciente (opcional)</label>
+      <textarea id="plOri" maxlength="800" placeholder="Ex.: faça devagar, depois do banho morno. Me mande o relatório toda sexta."></textarea>
+      <label class="marcar"><input type="checkbox" id="plAssino"><span>Avaliei este paciente e indico estes movimentos. Assino o plano com o meu nome e registro.</span></label>
+      <div class="linha-botoes"><button class="forte" id="plGerar" disabled>Assinar e gerar o link</button><button id="plCancelar">Voltar ao painel</button></div>
+      <p class="meta" id="plErro" role="status"></p>
+    </div>
+    <div class="cartao aviso" id="plPronto" hidden>
+      <h2>Plano pronto para o paciente</h2>
+      <p>Mostre o QR code na consulta ou mande o link. Ao abrir, o paciente aceita o plano e começa o diário.</p>
+      <div class="linha-botoes" style="align-items:flex-start">
+        <div class="qr" id="plQR" aria-label="QR code do plano"></div>
+        <div style="flex:1 1 260px">
+          <div class="codigo" id="plLink"></div>
+          <div class="linha-botoes">
+            <a class="botao forte" id="plWhatsEnviar" target="_blank" rel="noopener">Mandar pelo WhatsApp</a>
+            <button id="plCopiar">Copiar o link</button>
+            <a class="botao" id="plVer" target="_blank" rel="noopener">Ver como o paciente vê</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Detalhe de um paciente -->
+  <section id="detalhe" hidden>
+    <div class="cartao">
+      <div class="topo"><div><h2 id="dNome"></h2><p class="meta" id="dResumo"></p></div><span class="pilula" id="dSit"></span></div>
+      <div id="dAlertas" style="margin-top:12px"></div>
+      <div id="dGrafico"></div>
+      <div class="linha-botoes">
+        <button class="forte" id="dEditar">Ajustar o plano</button>
+        <button id="dLink">Ver o link e o QR do plano</button>
+        <button id="dEncerrar">Encerrar o acompanhamento</button>
+        <button class="perigo" id="dRemover">Remover</button><span id="dRemoverConfirma" hidden><button class="perigo" id="dRemoverSim">Sim, remover</button> <button id="dRemoverNao">Cancelar</button></span>
+        <button id="dVoltar">Voltar ao painel</button>
+      </div>
+    </div>
+    <div class="cartao">
+      <h3>Plano atual</h3>
+      <ul id="dMovs"></ul>
+      <p class="meta" id="dLimites"></p>
+    </div>
+    <div class="cartao">
+      <h3>Dia a dia</h3>
+      <div class="tabela"><table>
+        <thead><tr><th>Dia</th><th>Dor</th><th>Movimentos feitos</th><th>Sinais de alerta</th><th>Recado</th></tr></thead>
+        <tbody id="dDias"></tbody>
+      </table></div>
+      <p class="meta" id="dDiasVazio"></p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Onde Dói DR é grátis, do <a href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>. Os movimentos vêm de folhetos de saúde citados em cada um; a indicação é sua. O sistema não faz diagnóstico, não guarda nada em servidor e não avisa ninguém sozinho: o paciente envia o relatório quando você combinar.</p>
+  </footer>
+</main>
+
+<script src="../comum/catalogo.js"></script>
+<script src="../comum/motor.js"></script>
+<script src="../comum/elo.js"></script>
+<script src="../comum/qrcode.js"></script>
+<script>
+const C = CATALOGO, E = ELO, $ = id => document.getElementById(id);
+const CHAVE = 'odr-profissional';
+let base = ler();
+let editando = null;   // id do plano em edição
+let aberto = null;     // id do paciente no detalhe
+let escolha = new Map(); // id do movimento -> { dose, vezes }
+
+function ler() {
+  try { const b = JSON.parse(localStorage.getItem(CHAVE)); if (b && b.pacientes) return b; } catch {}
+  return { perfil: { nome: '', reg: '', whats: '' }, pacientes: {} };
+}
+function gravar() { localStorage.setItem(CHAVE, JSON.stringify(base)); }
+const lista = () => Object.values(base.pacientes);
+const movDe = id => C.movimentos.find(m => m.id === id);
+function recado(t, ruim) { $('recado').textContent = t; $('recado').style.color = ruim ? 'var(--vermelho-txt)' : ''; }
+function tela(id) { ['painel', 'plano', 'detalhe'].forEach(s => $(s).hidden = s !== id); window.scrollTo(0, 0); }
+
+/* ---------- perfil ---------- */
+function abrirPerfil() { $('pNome').value = base.perfil.nome; $('pReg').value = base.perfil.reg; $('pWhats').value = base.perfil.whats; $('perfil').hidden = false; $('pNome').focus(); }
+$('btPerfil').onclick = abrirPerfil;
+$('pFechar').onclick = () => { $('perfil').hidden = true; };
+$('pSalvar').onclick = () => {
+  base.perfil = { nome: $('pNome').value.trim().slice(0, 80), reg: $('pReg').value.trim().slice(0, 40), whats: $('pWhats').value.replace(/\D/g, '').slice(0, 15) };
+  if (!base.perfil.nome) { recado('Escreva o seu nome: ele aparece para o paciente.', true); return; }
+  gravar(); $('perfil').hidden = true; recado('Perfil salvo.'); painel();
+};
+
+/* ---------- painel ---------- */
+function painel() {
+  tela('painel');
+  $('quem').textContent = base.perfil.nome ? `${base.perfil.nome}${base.perfil.reg ? ' · ' + base.perfil.reg : ''}` : 'Comece pelo seu perfil: nome, registro e WhatsApp.';
+  const pacs = lista(), hoje = E.dataISO(), res = E.resumoPainel(pacs, hoje);
+  const num = (v, t, cor) => `<div class="numero ${cor || ''}"><b>${v === null ? '–' : v}</b><span>${t}</span></div>`;
+  $('numeros').innerHTML =
+    num(res.comAlerta, 'com alerta vermelho', res.comAlerta ? 'vermelho' : '') +
+    num(res.semNoticia, 'sem relatório no prazo', res.semNoticia ? 'amarelo' : '') +
+    num(res.ativos, 'em acompanhamento') +
+    num(res.adesaoMedia === null ? null : res.adesaoMedia + '%', 'dos movimentos feitos (7 dias, média)') +
+    num(res.dorMedia === null ? null : String(res.dorMedia).replace('.', ','), 'dor média no último registro');
+  // "Precisa de você": um item por paciente, os de alerta vermelho primeiro.
+  const itens = res.avaliados.filter(({ a }) => a.ativo && a.alertas.length)
+    .sort((x, y) => peso(y.a) - peso(x.a));
+  $('atencao').innerHTML = '';
+  if (!itens.length) $('atencao').innerHTML = `<p class="meta">${pacs.length ? 'Nenhum alerta agora.' : 'Quando houver pacientes, os alertas aparecem aqui.'}</p>`;
+  itens.forEach(({ p, a }) => {
+    const verm = a.alertas.some(x => x.nivel === 'vermelho');
+    const d = document.createElement('div'); d.className = 'alerta-item';
+    d.innerHTML = `<div><span class="pilula ${verm ? 'vermelho' : 'amarelo'}">${verm ? 'Alerta' : 'Atenção'}</span> <strong class="nome"></strong><ul class="meta txt" style="margin-top:4px"></ul></div>
+      <div class="linha-botoes" style="margin:0"><button class="abrir">Abrir</button>${verm ? '<button class="ciente">Ciente</button>' : ''}</div>`;
+    d.querySelector('.nome').textContent = nomeDe(p);
+    a.alertas.forEach(al => { const li = document.createElement('li'); li.textContent = al.texto; d.querySelector('.txt').appendChild(li); });
+    d.querySelector('.abrir').onclick = () => detalhe(p.plano.id);
+    const c = d.querySelector('.ciente'); if (c) c.onclick = () => { ciente(p.plano.id); painel(); };
+    $('atencao').appendChild(d);
+  });
+  // Tabela
+  $('lista').innerHTML = '';
+  const ordem = res.avaliados.slice().sort((x, y) => peso(y.a) - peso(x.a) || nomeDe(x.p).localeCompare(nomeDe(y.p)));
+  ordem.forEach(({ p, a }) => {
+    const tr = document.createElement('tr'); tr.className = 'clicavel'; tr.tabIndex = 0;
+    const sit = situacao(p, a);
+    tr.innerHTML = `<td class="n"></td><td>${a.dia < 1 ? 'começa ' + E.dataBR(p.plano.inicio) : Math.min(a.dia, p.plano.dias) + ' de ' + p.plano.dias}</td>
+      <td>${a.ultimaDor === null ? '–' : a.ultimaDor + '/10'}</td><td>${a.adesao === null ? '–' : a.adesao + '%'}</td>
+      <td>${p.recebido ? new Date(p.recebido).toLocaleDateString('pt-BR') : 'nenhum'}</td><td><span class="pilula ${sit.cor}">${sit.txt}</span></td>`;
+    tr.querySelector('.n').textContent = nomeDe(p);
+    tr.onclick = () => detalhe(p.plano.id);
+    tr.onkeydown = e => { if (e.key === 'Enter') detalhe(p.plano.id); };
+    $('lista').appendChild(tr);
+  });
+  $('listaVazia').textContent = pacs.length ? '' : 'Nenhum paciente ainda. Toque em "Novo paciente" ou veja com pacientes de exemplo.';
+  $('btTiraExemplo').hidden = !pacs.some(p => p.exemplo);
+}
+const nomeDe = p => (p.plano.pac || 'Paciente') + (p.exemplo ? ' (exemplo)' : '');
+const peso = a => (a.ativo ? 10 : 0) + a.alertas.reduce((s, x) => s + (x.nivel === 'vermelho' ? 3 : 1), 0);
+function situacao(p, a) {
+  if (p.encerrado) return { cor: '', txt: 'Encerrado' };
+  if (a.dia < 1) return { cor: '', txt: 'Ainda não começou' };
+  if (!a.ativo) return { cor: '', txt: 'Plano terminou' };
+  if (a.alertas.some(x => x.nivel === 'vermelho')) return { cor: 'vermelho', txt: 'Alerta' };
+  if (a.alertas.length) return { cor: 'amarelo', txt: 'Atenção' };
+  return { cor: 'verde', txt: 'Em dia' };
+}
+function ciente(id) { base.pacientes[id].ciente = E.dataISO(); gravar(); recado('Marcado como ciente. Só dias novos acendem o alerta de novo.'); }
+
+/* ---------- plano ---------- */
+$('btNovo').onclick = () => {
+  if (!base.perfil.nome) { abrirPerfil(); recado('Antes do primeiro plano, preencha o seu perfil.'); return; }
+  abrirPlano(null);
+};
+function abrirPlano(id) {
+  editando = id; escolha = new Map();
+  const p = id ? base.pacientes[id] : null, pl = p ? p.plano : null;
+  $('plTitulo').textContent = pl ? 'Ajustar o plano de ' + (pl.pac || 'paciente') : 'Novo plano';
+  $('plPac').value = pl ? pl.pac : ''; $('plWhats').value = p ? p.whatsPac || '' : '';
+  $('plInicio').value = pl ? pl.inicio : E.dataISO(); $('plDias').value = pl ? pl.dias : 28;
+  $('limDor').value = pl ? pl.lim.dor : E.PADRAO.dor; $('limSubida').value = pl ? pl.lim.subida : E.PADRAO.subida; $('limSem').value = pl ? pl.lim.sem : E.PADRAO.sem;
+  $('plOri').value = pl ? pl.ori : '';
+  if (pl) pl.movs.forEach(m => escolha.set(m.id, { dose: m.dose, vezes: m.vezes }));
+  $('plAssino').checked = false; $('plGerar').disabled = true; $('plErro').textContent = ''; $('plPronto').hidden = true;
+  $('plRegioes').innerHTML = '';
+  C.regioes.forEach(r => {
+    const b = document.createElement('button'); b.textContent = r.nome; b.dataset.id = r.id;
+    b.setAttribute('aria-pressed', 'false'); b.onclick = () => mostrarRegiao(r.id); $('plRegioes').appendChild(b);
+  });
+  const primeira = pl ? movDe(pl.movs[0].id).regiao : C.regioes[0].id;
+  mostrarRegiao(primeira);
+  tela('plano');
+}
+function mostrarRegiao(rid) {
+  [...$('plRegioes').children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === rid)));
+  // Mostra os movimentos da região e, embaixo, os já escolhidos de outras regiões.
+  const daqui = C.movimentos.filter(m => m.regiao === rid);
+  const outros = C.movimentos.filter(m => m.regiao !== rid && escolha.has(m.id));
+  $('plMovs').innerHTML = '';
+  daqui.concat(outros).forEach(m => {
+    const marcado = escolha.has(m.id), e = escolha.get(m.id) || { dose: m.dose, vezes: 1 };
+    const d = document.createElement('div'); d.className = 'item' + (marcado ? ' marcado' : '');
+    d.innerHTML = `<label class="marcar" style="margin:0"><input type="checkbox" ${marcado ? 'checked' : ''}><span><strong class="nm"></strong> <span class="meta rg"></span></span></label>
+      <div class="ajuste" ${marcado ? '' : 'hidden'}><div><label>Dose</label><input type="text" class="dose" maxlength="120"></div>
+      <div><label>Vezes ao dia</label><select class="vezes">${[1, 2, 3, 4].map(n => `<option ${n === e.vezes ? 'selected' : ''}>${n}</option>`).join('')}</select></div></div>`;
+    d.querySelector('.nm').textContent = m.nome;
+    d.querySelector('.rg').textContent = '· ' + C.regioes.find(r => r.id === m.regiao).nome + ' · fonte: ' + m.fonte[0];
+    d.querySelector('.dose').value = e.dose;
+    const cx = d.querySelector('input[type=checkbox]');
+    cx.onchange = () => {
+      if (cx.checked && escolha.size >= 12) { cx.checked = false; $('plErro').textContent = 'No máximo 12 movimentos por plano.'; return; }
+      cx.checked ? escolha.set(m.id, { dose: d.querySelector('.dose').value, vezes: +d.querySelector('.vezes').value }) : escolha.delete(m.id);
+      d.classList.toggle('marcado', cx.checked); d.querySelector('.ajuste').hidden = !cx.checked;
+    };
+    d.querySelector('.dose').oninput = () => { if (escolha.has(m.id)) escolha.get(m.id).dose = d.querySelector('.dose').value; };
+    d.querySelector('.vezes').onchange = () => { if (escolha.has(m.id)) escolha.get(m.id).vezes = +d.querySelector('.vezes').value; };
+    $('plMovs').appendChild(d);
+  });
+}
+$('plAssino').onchange = () => { $('plGerar').disabled = !$('plAssino').checked; };
+$('plCancelar').onclick = painel;
+$('plGerar').onclick = async () => {
+  $('plErro').textContent = '';
+  const antigo = editando ? base.pacientes[editando] : null;
+  const dados = {
+    id: antigo ? antigo.plano.id : undefined, versao: antigo ? antigo.plano.versao + 1 : 1,
+    pro: { nome: base.perfil.nome, reg: base.perfil.reg, whats: base.perfil.whats },
+    pac: $('plPac').value, inicio: $('plInicio').value.trim(), dias: $('plDias').value,
+    movs: [...escolha].map(([id, e]) => ({ id, dose: e.dose, vezes: e.vezes })),
+    lim: { dor: $('limDor').value, subida: $('limSubida').value, sem: $('limSem').value }, ori: $('plOri').value
+  };
+  if (!dados.pac.trim()) { $('plErro').textContent = 'Escreva o nome ou apelido do paciente.'; return; }
+  let plano;
+  try { plano = antigo ? E.validarPlano(Object.assign({ t: 'p', v: 1 }, dados), C) : E.criarPlano(dados, C); }
+  catch (e) { $('plErro').textContent = e.message === 'Plano sem data de início.' ? 'Data de início no formato AAAA-MM-DD.' : e.message; return; }
+  base.pacientes[plano.id] = Object.assign(antigo || { registros: [], recebido: null, ciente: null, encerrado: false, criado: new Date().toISOString() },
+    { plano, whatsPac: $('plWhats').value.replace(/\D/g, '').slice(0, 15), assinado: new Date().toISOString() });
+  editando = plano.id; gravar();
+  await mostrarLink(plano.id);
+};
+async function mostrarLink(id) {
+  const p = base.pacientes[id], plano = p.plano;
+  const link = new URL('../paciente/#p=' + await E.codificar(plano), location.href).href;
+  $('plLink').textContent = link;
+  const q = qrcode(0, 'L'); q.addData(link); q.make();
+  $('plQR').innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+  const msg = `Olá, ${plano.pac}! Aqui está o seu plano de movimentos (Onde Dói DR). Abra, aceite e registre a dor todo dia: ${link}`;
+  $('plWhatsEnviar').href = p.whatsPac ? E.linkWhats(p.whatsPac, msg) : 'https://wa.me/?text=' + encodeURIComponent(msg);
+  $('plVer').href = link;
+  $('plCopiar').textContent = 'Copiar o link';
+  $('plCopiar').onclick = async () => { try { await navigator.clipboard.writeText(link); $('plCopiar').textContent = 'Link copiado'; } catch { $('plCopiar').textContent = 'Selecione e copie acima'; } };
+  if ($('plano').hidden) abrirPlano(id);
+  $('plPronto').hidden = false; $('plPronto').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ---------- detalhe ---------- */
+function detalhe(id) {
+  aberto = id; const p = base.pacientes[id]; if (!p) return painel();
+  tela('detalhe');
+  const pl = p.plano, a = E.avaliar(pl, p.registros, E.dataISO(), { recebido: p.recebido || null, encerrado: p.encerrado, ciente: p.ciente });
+  $('dNome').textContent = nomeDe(p);
+  $('dResumo').textContent = `Plano v${pl.versao}, de ${E.dataBR(pl.inicio)} a ${E.dataBR(a.fim)} (${pl.dias} dias). Último relatório: ${p.recebido ? new Date(p.recebido).toLocaleString('pt-BR') : 'nenhum'}.`;
+  const sit = situacao(p, a); $('dSit').className = 'pilula ' + sit.cor; $('dSit').textContent = sit.txt;
+  $('dAlertas').innerHTML = '';
+  a.alertas.forEach(al => {
+    const d = document.createElement('div'); d.className = 'alerta-item';
+    d.innerHTML = `<div><span class="pilula ${al.nivel}">${al.nivel === 'vermelho' ? 'Alerta' : 'Atenção'}</span> <span class="t"></span></div>`;
+    d.querySelector('.t').textContent = al.texto; $('dAlertas').appendChild(d);
+  });
+  if (a.alertas.some(x => x.nivel === 'vermelho')) {
+    const b = document.createElement('button'); b.textContent = 'Ciente dos alertas'; b.onclick = () => { ciente(id); detalhe(id); };
+    $('dAlertas').appendChild(b);
+  }
+  $('dGrafico').innerHTML = '<h3 style="margin-top:14px">Dor por dia</h3>' + E.graficoDor(a.serie, pl, 640, 170);
+  $('dMovs').innerHTML = pl.movs.map(m => `<li><strong>${E.esc(movDe(m.id).nome)}</strong>: ${E.esc(m.dose || movDe(m.id).dose)}${m.vezes > 1 ? `, ${m.vezes}x ao dia` : ''}</li>`).join('');
+  $('dLimites').textContent = `Avisa com dor ≥ ${pl.lim.dor}, subida de ${pl.lim.subida} pontos ou ${pl.lim.sem} dias sem relatório.` + (pl.ori ? ' Orientação: ' + pl.ori : '');
+  $('dDias').innerHTML = '';
+  p.registros.slice().reverse().forEach(r => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${E.dataBR(r.d)}</td><td>${r.dor === null ? '–' : r.dor}</td><td>${r.f.length} de ${pl.movs.length}</td><td class="s"></td><td class="n"></td>`;
+    tr.querySelector('.s').textContent = r.s.length ? r.s.join('; ') : '–';
+    if (r.s.length) tr.querySelector('.s').style.color = 'var(--vermelho-txt)';
+    tr.querySelector('.n').textContent = r.n || '';
+    $('dDias').appendChild(tr);
+  });
+  $('dDiasVazio').textContent = p.registros.length ? '' : 'Ainda sem relatório deste paciente.';
+  $('dEncerrar').textContent = p.encerrado ? 'Reabrir o acompanhamento' : 'Encerrar o acompanhamento';
+  $('dRemoverConfirma').hidden = true;
+}
+$('dVoltar').onclick = painel;
+$('dEditar').onclick = () => abrirPlano(aberto);
+$('dLink').onclick = () => mostrarLink(aberto);
+$('dEncerrar').onclick = () => { const p = base.pacientes[aberto]; p.encerrado = !p.encerrado; gravar(); detalhe(aberto); };
+$('dRemover').onclick = () => { $('dRemoverConfirma').hidden = false; };
+$('dRemoverNao').onclick = () => { $('dRemoverConfirma').hidden = true; };
+$('dRemoverSim').onclick = () => { delete base.pacientes[aberto]; gravar(); recado('Paciente removido deste navegador.'); painel(); };
+
+/* ---------- relatórios ---------- */
+async function importarRelatorio(codigo) {
+  const r = E.validarRelatorio(await E.decodificar(codigo));
+  const p = base.pacientes[r.plano];
+  if (!p) throw new Error(`este relatório (${r.pac || 'paciente'}) é de um plano que não está neste navegador. Abra a sua cópia de segurança ou use o navegador onde criou o plano.`);
+  p.registros = E.juntarRegistros(p.registros, r.regs.map(x => Object.assign(x, { f: x.f.filter(id => p.plano.movs.some(m => m.id === id)) })));
+  if (!p.recebido || r.env > p.recebido) p.recebido = r.env;
+  gravar();
+  return p;
+}
+$('btImportar').onclick = () => { $('importar').hidden = false; $('iTexto').focus(); };
+$('iFechar').onclick = () => { $('importar').hidden = true; };
+$('iOk').onclick = async () => {
+  const c = E.extrairCodigo($('iTexto').value, 'r');
+  if (!c) { recado('Não achei um relatório nesse texto.', true); return; }
+  try { const p = await importarRelatorio(c); $('iTexto').value = ''; $('importar').hidden = true; recado(`Relatório de ${nomeDe(p)} importado.`); detalhe(p.plano.id); }
+  catch (e) { recado('Não importei: ' + e.message, true); }
+};
+
+/* ---------- cópia de segurança e exemplo ---------- */
+$('btBaixar').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(base, null, 1)], { type: 'application/json' }));
+  a.download = `onde-doi-dr-copia-${E.dataISO()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  recado('Cópia baixada. Guarde em lugar seguro: ela tem dados de saúde dos seus pacientes.');
+};
+$('arquivo').onchange = async () => {
+  const f = $('arquivo').files[0]; if (!f) return;
+  try {
+    const b = JSON.parse(await f.text()); if (!b || !b.pacientes) throw new Error('arquivo não é uma cópia do Onde Dói DR');
+    let n = 0;
+    for (const [id, p] of Object.entries(b.pacientes)) {
+      const plano = E.validarPlano(p.plano, C);
+      const regs = (p.registros || []).reduce((l, r) => { try { return E.registrar(l, r, plano); } catch { return l; } }, []);
+      const atual = base.pacientes[plano.id];
+      base.pacientes[plano.id] = { plano: atual && atual.plano.versao > plano.versao ? atual.plano : plano,
+        registros: E.juntarRegistros(atual ? atual.registros : [], regs), recebido: [atual && atual.recebido, p.recebido].filter(Boolean).sort().pop() || null,
+        ciente: p.ciente || null, encerrado: !!p.encerrado, whatsPac: String(p.whatsPac || '').replace(/\D/g, '').slice(0, 15), exemplo: !!p.exemplo, criado: p.criado || new Date().toISOString() };
+      n++; void id;
+    }
+    if (!base.perfil.nome && b.perfil) base.perfil = { nome: String(b.perfil.nome || '').slice(0, 80), reg: String(b.perfil.reg || '').slice(0, 40), whats: String(b.perfil.whats || '').replace(/\D/g, '').slice(0, 15) };
+    gravar(); recado(`${n} paciente(s) trazidos da cópia.`); painel();
+  } catch (e) { recado('Não abri a cópia: ' + e.message, true); }
+  $('arquivo').value = '';
+};
+$('btExemplo').onclick = () => {
+  const hoje = E.dataISO(), pro = { nome: base.perfil.nome || 'Profissional de exemplo', reg: '', whats: '' };
+  const fazer = (pac, movs, inicioHa, dores, feitos, sinal, recebidoHa) => {
+    const plano = E.criarPlano({ pro, pac, movs: movs.map(id => ({ id })), inicio: E.somaDias(hoje, -inicioHa) }, C);
+    let regs = [];
+    dores.forEach((dor, i) => { regs = E.registrar(regs, { d: E.somaDias(plano.inicio, i), dor, f: movs.slice(0, feitos[i] ?? movs.length), s: sinal && i === dores.length - 1 ? [sinal] : [] }, plano); });
+    base.pacientes[plano.id] = { plano, registros: regs, recebido: recebidoHa === null ? null : new Date(Date.now() - recebidoHa * 864e5).toISOString(), ciente: null, encerrado: false, whatsPac: '', exemplo: true, criado: new Date().toISOString() };
+  };
+  fazer('Ana Exemplo', ['ponte', 'joelho-ao-peito'], 9, [6, 5, 5, 4, 4, 3, 3, 2, 2, 2], [], null, 0);
+  fazer('Bruno Exemplo', ['levantar-perna', 'sentar-levantar'], 6, [4, 4, 5, 6, 7, 8, 8], [2, 2, 1, 1, 1, 0, 0], null, 0);
+  fazer('Carla Exemplo', ['pendulo', 'braco-cruzado'], 5, [5, 5, 4, 4, 5, 5], [], 'Formigamento que não passa ou perda de sensibilidade', 0);
+  fazer('Davi Exemplo', ['retracao-queixo', 'inclinar-cabeca'], 8, [5, 4, 4], [2, 1, 1], null, 5);
+  gravar(); recado('Quatro pacientes de exemplo (fictícios) colocados. Tire quando quiser.'); painel();
+};
+$('btTiraExemplo').onclick = () => { for (const [id, p] of Object.entries(base.pacientes)) if (p.exemplo) delete base.pacientes[id]; gravar(); recado('Exemplos tirados.'); painel(); };
+
+/* ---------- início ---------- */
+async function lerEndereco() {
+  const c = E.extrairCodigo(location.hash, 'r');
+  if (!c) return false;
+  history.replaceState(null, '', location.pathname);
+  base = ler();
+  try { const p = await importarRelatorio(c); recado(`Relatório de ${nomeDe(p)} importado.`); detalhe(p.plano.id); }
+  catch (e) { painel(); recado('Não importei o relatório: ' + e.message, true); }
+  return true;
+}
+// Painel já aberto e chega outro relatório pelo link: lê sem recarregar.
+window.addEventListener('hashchange', lerEndereco);
+(async function iniciar() {
+  painel();
+  const veio = await lerEndereco();
+  if (!base.perfil.nome && !veio) { abrirPerfil(); recado('Bem-vindo. Comece pelo seu perfil.'); }
+})();
+</script>
+</body>
+</html>

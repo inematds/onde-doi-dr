@@ -1,0 +1,6 @@
+CONTINUAR.md
+CONTINUAR.resultado
+handoffs/
+node_modules/
+*.log
+ia-execucoes.jsonl
