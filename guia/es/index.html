@@ -318,6 +318,12 @@
 .cena-n .cn-ciente{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
 .cena-n .cn-ciente span{border:1px solid var(--line);border-radius:8px;padding:4px 12px;font:600 .8rem Sora,sans-serif}
 .cena-n .cn-ciente .c{border-color:var(--amb);color:var(--amb)}
+.telas{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:18px;margin-top:28px;align-items:start}
+.telas figure{margin:0}
+.telas img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.telas figcaption{font-size:.88rem;color:var(--mut);margin-top:8px}
+.telas-nota{margin-top:10px;font-size:.9rem}
+@media (max-width:760px){.telas{grid-template-columns:1fr}}
 .q-cab{display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px;align-items:center;margin-top:16px}
 .q-cab .q-img{aspect-ratio:3/2}
 .q-cab .sub{margin:0}
@@ -340,43 +346,41 @@
 <header class="hero" id="top"><div class="wrap">
 <div class="h-top">
 <h1>
-<span class="marcao"><span class="nm">Onde Dói DR</span> <span class="esp">monitorea al paciente con dolor entre consultas</span></span><span class="vh">: </span>
+<span class="marcao"><span class="nm">Onde Dói DR</span> <span class="esp">acompaña a tu paciente con dolor entre consultas</span></span><span class="vh">: </span>
 <span class="manchete"><span class="l">Armas el plan.</span> <span class="l">Lo lleva en su celular.</span> <span class="l"><em>Monitoreas el dolor.</em></span></span>
 </h1>
-<p class="lead">Entre consultas, pierdes de vista al paciente con dolor. No sabes si hizo los movimientos o si el dolor empeoró. Con Onde Dói DR firmas el plan en la consulta y se lo compartes por enlace o código QR. El paciente registra el dolor a diario. Cuando te envía el informe por WhatsApp, tu panel muestra los números y las alertas.</p>
+<p class="lead">Entre consultas, pierdes de vista a tu paciente con dolor. No sabes si hizo los ejercicios ni si el dolor empeoró. En Onde Dói DR firmas el plan durante la consulta y lo compartes con un enlace o un código QR. El paciente registra el dolor todos los días. Cuando te envía el informe por WhatsApp, tu panel muestra los datos y las alertas.</p>
 </div>
 <figure class="f2"><img alt="Banner de Onde Dói DR: una fisioterapeuta muestra el código QR del plan en el celular" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
 <div class="h-bot">
 <div class="cta">
-<a class="btn" href="#comecar">Copiar la instrucción y empezar</a>
-<a class="btn ghost" href="https://inematds.github.io/onde-doi-dr/app/profissional/" target="_blank" rel="noopener">Abrir el panel</a>
+<a class="btn" href="https://inematds.github.io/onde-doi-dr/app/profissional/" target="_blank" rel="noopener">Abrir el panel</a>
+<a class="btn ghost" href="#comecar">Cómo empezar</a>
 </div>
 <ul class="fatos">
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Gratis. Se abre en el navegador sin registrarte ni instalar nada.</span></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Nada se envía a un servidor. El panel queda en tu navegador y el diario, en el celular del paciente.</span></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>El 16 de diciembre de 2026 se superaron 17 pruebas de las funciones básicas y 22 verificaciones de principio a fin.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Gratis y sin registro. Se abre en el navegador, sin instalar nada.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>No se envían datos a ningún servidor. El panel queda en tu navegador y el diario, en el celular del paciente.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>El 16 de diciembre de 2026 se superaron 18 pruebas del núcleo y 23 verificaciones de punta a punta.</span></li>
 </ul>
 </div>
-<figure class="f1"><img alt="En el consultorio, una fisioterapeuta le muestra el celular a un paciente con dolor de espalda" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+<figure class="f1"><img alt="Una fisioterapeuta le muestra el celular a un paciente con dolor de espalda en el consultorio" height="733" src="../assets/hero.jpg" width="1100"/></figure>
 </div></header>
 
 <main>
 
 <section id="resumo"><div class="wrap"><div class="col">
 <p class="kicker">En una frase</p>
-<p class="frase"><strong>Quieres saber cómo sigue tu paciente con dolor entre consultas, sin tener que esperar a la próxima cita para descubrir que empeoró.</strong> Este panel gratuito reúne tres cosas:</p>
+<p class="frase"><strong>Quieres saber cómo sigue tu paciente con dolor entre consultas, sin esperar a la próxima cita para enterarte de que empeoró.</strong> Este panel gratuito incluye tres cosas:</p>
 <ul class="tres-j">
-<li>el plan: eliges los movimientos, la dosis y cuándo quieres recibir avisos. Lo firmas y lo compartes por enlace o código QR;</li>
-<li>el diario del paciente: una animación de cada movimiento, el dolor de 0 a 10 y las señales de alerta de cada día;</li>
-<li>el panel: las cifras de arriba, la lista "Precisa de você" ("Te necesita") y la evolución de cada paciente.</li>
+<li>el plan: eliges los movimientos, la dosis y los límites que activan una alerta en tu panel. Luego firmas el plan y lo compartes con un enlace o un código QR;</li>
+<li>el diario del paciente: una animación de cada movimiento, el nivel de dolor de 0 a 10 y las señales de alerta de cada día;</li>
+<li>el panel: las cifras de la parte superior, la lista "Precisa de você" y la evolución de cada paciente.</li>
 </ul>
-<p class="mut">Te enteras de lo que el paciente te envía. El informe te llega por WhatsApp cuando toca "Enviar". Si el dolor supera el límite, la app le pide que lo envíe.</p>
+<p class="mut">Te enteras de lo que el paciente te envía. El informe te llega por WhatsApp cuando toca "enviar". Si el dolor supera el límite, la app le pide que lo envíe.</p>
 <h2 style="margin-top:44px">Qué significa "firmar el plan"</h2>
-<p class="sub">Escribes tu nombre y tu número de registro profesional. Confirmas que evaluaste al paciente y que le indicas esos movimientos. El plan queda firmado por ti. El paciente lo lee y acepta el seguimiento. Es gratis para la comunidad, sin cobros ni contratos.</p>
-<p class="analogia"><b>Como en el día a día:</b> es como una receta con tu sello. El paciente la abre en el celular, ve la animación de cada movimiento y te devuelve el diario completo cuando se lo pides.</p>
+<p class="sub">Escribes tu nombre y tu número de registro profesional. Confirmas que evaluaste al paciente y que le indicaste esos movimientos. El plan queda firmado por ti. El paciente lo lee y acepta el seguimiento. Es gratis para la comunidad y no requiere contrato.</p>
+<p class="analogia"><b>Como en el día a día:</b> es como una receta con tu sello. El paciente la abre en su celular, ve una animación de cada movimiento y te envía el diario completo cuando se lo pides.</p>
 </div></div></section>
-
-
 
 <section id="quem"><div class="wrap">
 <p class="kicker">Para quién</p>
@@ -400,52 +404,55 @@
 
 
 <section id="passos"><div class="wrap">
-<figure class="largo topo-sec"><img alt="Banner con las partes de Onde Dói DR: plan firmado, código QR, diario del dolor, señales de alerta, panel e informe por WhatsApp" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
+<figure class="largo topo-sec"><img alt="Banner con las funciones de Onde Dói DR: plan firmado, código QR, diario del dolor, señales de alerta, panel e informe por WhatsApp" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
 <hr class="risco"/>
 <p class="kicker">Cómo funciona</p>
 <h2>Cómo funciona Onde Dói DR en 4 pasos</h2>
-<p class="sub">Haces el paso 1 en la consulta y el paso 4 cuando llega el informe. Entre esos pasos, el paciente sigue las indicaciones de la app.</p>
+<p class="sub">Haces el paso 1 en la consulta y el paso 4 cuando llega el informe. Entre esos dos pasos, el paciente sigue las indicaciones de la app.</p>
 <div class="passos">
 <article class="passo">
 <header><span class="n">1</span><h3>Preparas y firmas el plan</h3></header>
-<div class="quem"><span class="tag">Tú</span><p>Elige la zona del cuerpo, selecciona hasta 12 movimientos y ajusta la dosis y cuántas veces al día debe hacerlos. Indica cuándo quieres recibir una alerta: dolor de 7 o más, un aumento de 3 puntos o 3 días sin informe. Puedes cambiar cada número. Confirma que evaluaste al paciente y firma.</p></div>
-<p class="porque"><span>Por qué</span> La indicación es tuya. La app sugiere la dosis de los folletos, pero la decisión la toma quien examinó al paciente.</p>
+<div class="quem"><span class="tag">Tú</span><p>Eliges la zona del cuerpo, seleccionas hasta 12 movimientos y ajustas la dosis y cuántas veces al día se hacen. También fijas los límites que activan una alerta en el panel: dolor de 7 o más, un aumento de 3 puntos o 3 días sin informe. Puedes cambiar cada número. Confirmas que evaluaste al paciente y firmas.</p></div>
+<p class="porque"><span>Por qué</span> Tú das la indicación. La app sugiere la dosis de los folletos, pero decide quien examinó al paciente.</p>
 </article>
 <article class="passo">
 <header><span class="n">2</span><h3>El paciente recibe y acepta el plan</h3></header>
-<div class="quem"><span class="tag">Tú</span><p>Muestra el código QR en la consulta o envía el enlace por WhatsApp.</p></div>
-<div class="quem"><span class="tag">El paciente</span><p>Abre el plan en su celular, lo lee con tu nombre y acepta registrar el dolor ahí.</p></div>
-<p class="porque"><span>Por qué</span> No tiene que instalar nada ni crear una cuenta. El plan viene en el mismo enlace.</p>
+<div class="quem"><span class="tag">Tú</span><p>Muestras el código QR en la consulta o envías el enlace por WhatsApp.</p></div>
+<div class="quem"><span class="tag">El paciente</span><p>Abre el plan en el celular, lo lee con tu nombre a la vista y acepta registrar su dolor ahí.</p></div>
+<p class="porque"><span>Por qué</span> Puede abrir el plan sin instalar nada ni crear una cuenta. El plan va en el propio enlace.</p>
 </article>
 <article class="passo">
-<header><span class="n">3</span><h3>Hace los movimientos y anota cómo se siente cada día</h3></header>
-<div class="quem"><span class="tag">El paciente</span><p>Ve una animación de cada movimiento y marca cuáles hizo. Selecciona su nivel de dolor de 0 a 10 e indica si apareció alguna señal de alerta.</p></div>
-<div class="quem"><span class="tag prog">La app</span><p>Si el dolor llega al límite que fijaste o el paciente marca una señal de alerta, la app le indica que deje de hacer los movimientos ese día. Le explica cuándo necesita atención de urgencia (192, SAMU) y le pide que envíe el informe.</p></div>
-<p class="porque"><span>Por qué</span> Las indicaciones quedan en el plan y el paciente puede consultarlas sin tener que recordar lo que le dijiste en la consulta.</p>
+<header><span class="n">3</span><h3>Cada día, hace los movimientos y registra el dolor</h3></header>
+<div class="quem"><span class="tag">El paciente</span><p>Ve un dibujo animado de cada movimiento y marca cuáles hizo. Selecciona cuánto le duele en una escala de 0 a 10 e indica si apareció alguna señal de alerta.</p></div>
+<div class="quem"><span class="tag prog">La app</span><p>Si el dolor llega al límite que fijaste o el paciente marca una señal de alerta, la app le indica que deje de hacer los movimientos ese día. También le explica cuándo es una urgencia (192, SAMU) y le pide que envíe el informe.</p></div>
+<p class="porque"><span>Por qué</span> El paciente tiene esa regla en el plan y puede consultarla sin tener que recordar lo que le dijiste en la consulta.</p>
 </article>
 <article class="passo">
 <header><span class="n">4</span><h3>Llega el informe y se actualiza el panel</h3></header>
-<div class="quem"><span class="tag">El paciente</span><p>Toca "Enviar relatório pelo WhatsApp" en el momento acordado o cuando se lo pide la app.</p></div>
-<div class="quem"><span class="tag">Tú</span><p>Toca el enlace del mensaje. El panel abre la ficha del paciente y actualiza los números, las alertas y la gráfica del dolor.</p></div>
-<p class="porque"><span>Por qué</span> Puedes ver quién necesita atención primero sin leer el diario de cada paciente.</p>
+<div class="quem"><span class="tag">El paciente</span><p>Toca "Enviar relatório pelo WhatsApp" cuando acordaron o cuando se lo pide la app.</p></div>
+<div class="quem"><span class="tag">Tú</span><p>Tocas el enlace del mensaje. El panel abre la ficha del paciente y actualiza los números, las alertas y el gráfico del dolor.</p></div>
+<p class="porque"><span>Por qué</span> El panel te muestra primero a los pacientes que necesitan tu atención, sin que tengas que leer cada diario.</p>
 </article>
 </div>
+<div class="telas">
+<figure><img alt="Pantalla real del panel con pacientes de ejemplo: 2 con alerta roja, 1 que no envió el informe a tiempo, 4 en seguimiento y la lista de pacientes que necesitan tu atención" height="688" loading="lazy" src="../assets/tela-painel.jpg" width="1200"/><figcaption>El panel con pacientes de ejemplo (ficticios)</figcaption></figure>
+<figure><img alt="Pantalla real del celular del paciente: No hagas los movimientos hoy, con el 192 y el botón para enviar el informe por WhatsApp" height="796" loading="lazy" src="../assets/tela-paciente.jpg" width="600"/><figcaption>El celular del paciente el día que registró un dolor de 8 y una señal de alerta</figcaption></figure>
+</div>
+<p class="mut telas-nota">Las capturas muestran pantallas reales en portugués. Los nombres de los botones aparecen entre comillas tal como se ven en la app.</p>
 </div></section>
-
-
 
 <section id="jeitos"><div class="wrap">
 <p class="kicker">Las 3 partes</p>
-<h2>El plan, el diario y el panel: qué hace cada parte</h2>
-<p class="sub">Las animaciones usan el dibujo, el código QR y el gráfico que genera Onde Dói DR con los pacientes ficticios que vienen como ejemplo en el panel.</p>
+<h2>Qué hacen el plan, el diario y el panel</h2>
+<p class="sub">Las animaciones muestran el dibujo, el código QR y el gráfico que genera Onde Dói DR. Usan los pacientes ficticios que vienen como ejemplo en el panel.</p>
 <div class="jeitos-l">
 <article class="jeito-l">
-<div class="scan cena-p" data-cena="6"><div class="ctl"><span>Un plan nuevo en la consulta</span><button data-btn="" type="button">Pausar</button></div>
+<div class="scan cena-p" data-cena="6"><div class="ctl"><span>Nuevo plan en la consulta</span><button data-btn="" type="button">Pausar</button></div>
 <div class="cp-form">
 <p class="cp-reg">Zona lumbar</p>
 <p class="cp-mov" data-at="1"><i>✓</i><b>Puente</b><em>de 1 a 20 repeticiones, 2 veces al día</em></p>
 <p class="cp-mov" data-at="2"><i>✓</i><b>Rodilla al pecho</b><em>1 vez al día</em></p>
-<p class="cp-lim" data-at="3"><span>Avisa si el dolor es ≥ 7</span><span>El dolor sube 3 puntos</span><span>3 días sin informe</span></p>
+<p class="cp-lim" data-at="3"><span>Alerta con dolor ≥ 7</span><span>aumento de 3 puntos</span><span>3 días sin informe</span></p>
 <p class="cp-ass" data-at="4"><i>✓</i>Evalué a este paciente y le indico estos movimientos. Dra. Exemplo, CREFITO-0 000000-F</p>
 </div>
 <div class="cp-qr" data-at="5"><img alt="Código QR de un plan de ejemplo" height="248" src="../assets/cena-qr.svg" width="248"/><p>Plan listo con código QR y enlace</p></div>
@@ -454,42 +461,42 @@
 <p class="num">Parte 1 · contigo</p>
 <h3>El plan</h3>
 <p class="bom">Los movimientos que hará el paciente, con tu firma.</p>
-<p>Hay 16 movimientos para 8 zonas del cuerpo (cuello, hombro, espalda, zona lumbar, cadera, rodilla, tobillo y muñeca). Cada movimiento indica su fuente: folletos del NHS (el servicio público de salud de Inglaterra), de Versus Arthritis o de la AAOS (Academia Estadounidense de Cirujanos Ortopédicos). Puedes ajustar la dosis, escribir una indicación y fijar los límites de alerta. Si haces cambios más adelante, se crea una nueva versión del plan con su propio enlace.</p>
-<p class="analogia"><b>Como en el día a día:</b> es la hoja de ejercicios que entregabas en papel, ahora con tu sello, tus reglas de alerta y una forma de que el paciente te envíe su informe.</p>
+<p>Hay 16 movimientos para 8 zonas del cuerpo (cuello, hombro, espalda, zona lumbar, cadera, rodilla, tobillo y muñeca). Al lado de cada movimiento aparece su fuente. Los folletos son del NHS (el servicio público de salud de Inglaterra), de Versus Arthritis y de la AAOS (la academia estadounidense de ortopedia). Puedes ajustar la dosis, escribir una indicación y definir los límites de alerta. Si haces cambios después, el plan queda guardado como una nueva versión con su propio enlace.</p>
+<p class="analogia"><b>Como en el día a día:</b> la hoja de ejercicios que entregabas en papel, ahora con tu sello, tus reglas de alerta y una forma de recibir el informe del paciente.</p>
 <ul class="chips"><li>hasta 12 movimientos</li><li>dosis y veces al día</li><li>límites de alerta</li><li>nombre y registro profesional</li></ul>
 </div>
 </article>
 <article class="jeito-l">
 <div class="scan cena-d" data-cena="6" data-ms="900"><div class="ctl"><span>El diario en el celular del paciente</span><button data-btn="" type="button">Pausar</button></div>
-<div class="cd-des"><img alt="Dibujo del puente: el paciente empieza acostado boca arriba, con la cadera apoyada en el piso" height="300" src="../assets/cena-ponte-0.svg" width="400"/><img alt="" class="pose pose1" data-at="2" height="300" src="../assets/cena-ponte-1.svg" width="400"/><img alt="" class="pose pose2" data-at="3" height="300" src="../assets/cena-ponte-2.svg" width="400"/></div>
-<p class="cd-dia" data-at="4"><b class="ok">3</b><span>Lunes: dolor de 3 sobre 10. Hizo 2 de 2 movimientos</span></p>
-<p class="cd-dia" data-at="5"><b class="ruim">8</b><span>Martes: dolor de 8 sobre 10. Marcó una señal de alerta</span></p>
-<div class="cd-pare" data-at="6"><b>No hagas los movimientos hoy</b><span>En caso de urgencia, llama al 192 (SAMU). Envía el informe a tu profesional de salud ahora.</span></div>
+<div class="cd-des"><img alt="Dibujo del puente: la persona se acuesta boca arriba con la cadera apoyada en el suelo" height="300" src="../assets/cena-ponte-0.svg" width="400"/><img alt="" class="pose pose1" data-at="2" height="300" src="../assets/cena-ponte-1.svg" width="400"/><img alt="" class="pose pose2" data-at="3" height="300" src="../assets/cena-ponte-2.svg" width="400"/></div>
+<p class="cd-dia" data-at="4"><b class="ok">3</b><span>Lunes: dolor de 3 sobre 10, hizo 2 de 2 movimientos</span></p>
+<p class="cd-dia" data-at="5"><b class="ruim">8</b><span>Martes: dolor de 8 sobre 10 y marcó una señal de alerta</span></p>
+<div class="cd-pare" data-at="6"><b>No hagas los movimientos hoy</b><span>Si es una urgencia, llama al 192 (SAMU). Envía el informe a tu profesional de salud ahora.</span></div>
 </div>
 <div class="jl-txt">
 <p class="num">Parte 2 · con el paciente</p>
 <h3>El diario</h3>
-<p class="bom">El paciente ve el movimiento, lo hace y registra cuánto le duele.</p>
-<p>Cada movimiento se muestra con un dibujo animado. El punto donde duele está en rojo y una flecha indica hacia dónde moverse. El paciente marca qué movimientos hizo, elige cuánto le duele en una escala de 0 a 10 y revisa la lista de señales de alerta, tanto las generales como las de las zonas del plan. Si el dolor alcanza el límite o el paciente marca una señal, la aplicación le indica que pare por ese día y envíe el informe. También puede descargar un recordatorio diario para el calendario del celular.</p>
-<p class="analogia"><b>Como en el día a día:</b> es como la libreta donde el paciente anota su nivel de azúcar en sangre y que lleva a la consulta. Aquí también ve cómo hacer el movimiento y recibe un aviso si debe parar.</p>
+<p class="bom">El paciente ve cómo se hace cada movimiento, lo practica y registra cuánto le duele.</p>
+<p>Cada movimiento tiene un dibujo animado. El punto del dolor está en rojo y una flecha indica hacia dónde moverse. El paciente marca qué movimientos hizo, elige cuánto le duele en una escala de 0 a 10 e indica si tiene alguna señal de alerta general o de las zonas incluidas en el plan. Si el dolor llega al límite o marca una señal de alerta, la app le indica que pare por ese día y envíe el informe. También puede descargar un recordatorio diario para el calendario del celular.</p>
+<p class="analogia"><b>Como en el día a día:</b> la libreta donde el paciente anota su nivel de azúcar en sangre y que trae a la consulta. Aquí también ve el dibujo del ejercicio y recibe un aviso cuando debe parar.</p>
 <ul class="chips"><li>dibujo animado</li><li>dolor de 0 a 10</li><li>señales de alerta</li><li>recordatorio en el calendario</li></ul>
 </div>
 </article>
 <article class="jeito-l">
 <div class="scan cena-n" data-cena="5"><div class="ctl"><span>El panel cuando llega el informe</span><button data-btn="" type="button">Pausar</button></div>
-<p class="cn-msg" data-at="1"><b>WhatsApp</b>Informe de Bruno Exemplo. Toca para abrir</p>
-<div class="cn-nums" data-at="2"><p class="v"><b>2</b>con alerta roja</p><p class="a"><b>1</b>sin informe a tiempo</p><p><b>4</b>en seguimiento</p><p><b>66%</b>de los movimientos realizados</p><p><b>4,8</b>dolor promedio</p></div>
+<p class="cn-msg" data-at="1"><b>WhatsApp</b>Informe de Bruno Exemplo. Toca para abrirlo</p>
+<div class="cn-nums" data-at="2"><p class="v"><b>2</b>con alerta roja</p><p class="a"><b>1</b>sin informe a tiempo</p><p><b>4</b>en seguimiento</p><p><b>66%</b>de los movimientos hechos</p><p><b>4,8</b>dolor promedio</p></div>
 <div class="cn-alerta" data-at="3"><span class="pil">Alerta</span><b>Bruno Exemplo</b><span class="t">Dolor de 8 sobre 10 (límite de 7) · el dolor subió 4 puntos desde el inicio (de 4 a 8)</span></div>
-<div class="cn-graf" data-at="4"><img alt="Gráfico de Bruno Exemplo: el dolor sube de 4 a 8 y supera la línea del límite" height="120" src="../assets/cena-grafico.svg" width="320"/></div>
+<div class="cn-graf" data-at="4"><img alt="Gráfico que muestra cómo el dolor de Bruno Exemplo subió de 4 a 8 y superó la línea del límite" height="120" src="../assets/cena-grafico.svg" width="320"/></div>
 <p class="cn-ciente" data-at="5"><span>Abrir</span><span class="c">Ciente</span></p>
 </div>
 <div class="jl-txt">
 <p class="num">Parte 3 · contigo</p>
 <h3>El panel</h3>
-<p class="bom">Primero ves a los pacientes que necesitan tu atención.</p>
-<p>Arriba ves cinco datos: cuántos pacientes tienen una alerta roja, cuántos no enviaron el informe a tiempo, cuántos están en seguimiento, qué porcentaje de los movimientos se hizo en los últimos 7 días y cuál fue el dolor promedio. Debajo, la lista "Precisa de você" muestra el motivo de cada alerta. Para cada paciente puedes ver el gráfico del dolor y el registro diario. Al tocar "Ciente", se quita la alerta que ya revisaste. Si el problema se registra otro día, aparece otra alerta.</p>
-<p class="analogia"><b>Como en el día a día:</b> es como el tablero de enfermería que marca las camas en rojo y amarillo, pero para pacientes que están en casa.</p>
-<ul class="chips"><li>5 datos arriba</li><li>"Precisa de você"</li><li>gráfico del dolor</li><li>copia de seguridad</li></ul>
+<p class="bom">Primero aparecen los pacientes que necesitan tu atención.</p>
+<p>Arriba hay cinco cifras. Las tres primeras indican cuántos pacientes tienen una alerta roja, cuántos no enviaron el informe a tiempo y cuántos están en seguimiento. Las otras dos muestran el porcentaje de movimientos hechos en los últimos 7 días y el dolor promedio. Debajo, la lista "Precisa de você" ("Te necesita") muestra el motivo de cada alerta. Para cada paciente puedes ver el gráfico del dolor y el registro diario. Al pulsar "Ciente", la alerta que ya revisaste desaparece. Si surge otro problema en un día posterior, se activa de nuevo.</p>
+<p class="analogia"><b>Como en el día a día:</b> el tablero de enfermería que marca las camas en rojo y amarillo, pero para pacientes que están en casa.</p>
+<ul class="chips"><li>5 cifras arriba</li><li>"Precisa de você"</li><li>gráfico del dolor</li><li>copia de seguridad</li></ul>
 </div>
 </article>
 </div>
@@ -498,15 +505,13 @@
 <thead><tr><th></th><th>El plan</th><th>El diario</th><th>El panel</th></tr></thead>
 <tbody>
 <tr><th>Quién lo usa</th><td>tú, en la consulta</td><td>el paciente, todos los días</td><td>tú, cuando llega el informe</td></tr>
-<tr><th>Dónde está</th><td>en el enlace y en el código QR</td><td>en el celular del paciente</td><td>en el navegador de tu computadora</td></tr>
-<tr><th>Qué muestra</th><td>movimientos, dosis, límites y tu firma</td><td>dibujos, escala del dolor, señales de alerta y aviso de cuándo parar</td><td>datos, alertas, gráfico y registro diario</td></tr>
-<tr><th>Qué obtienes</th><td>el enlace para el paciente</td><td>el informe, solo cuando el paciente toca "enviar"</td><td>la copia de seguridad, cuando la descargas</td></tr>
+<tr><th>Dónde está</th><td>en el enlace y el código QR</td><td>en el celular del paciente</td><td>en el navegador de tu computadora</td></tr>
+<tr><th>Qué muestra</th><td>movimientos, dosis, límites de alerta y tu firma</td><td>dibujos, escala del dolor, señales de alerta y aviso para parar</td><td>cifras, alertas, gráfico del dolor y registro diario</td></tr>
+<tr><th>Qué se obtiene</th><td>el enlace para el paciente</td><td>el informe, solo cuando el paciente toca "Enviar"</td><td>la copia de seguridad, cuando la descargas</td></tr>
 </tbody>
 </table>
 </div>
 </div></section>
-
-
 
 <section id="importantes"><div class="wrap">
 <p class="kicker">Preguntas importantes</p>
@@ -656,15 +661,13 @@
 <p class="kicker">Medido</p>
 <h2>Verificado con pruebas y fuentes</h2>
 <div class="numeros">
-<div class="numero"><b>17 de 17</b><span>pruebas de las funciones principales superadas el 16 de diciembre de 2026. Se comprobó el intercambio del plan y el informe por enlace, cada alerta, la confirmación de lectura, las cifras del panel y la limpieza de los datos que llegan de fuera.</span></div>
-<div class="numero"><b>22 de 22</b><span>verificaciones de principio a fin en dos navegadores ese mismo día. Se probó todo el recorrido, desde el plan firmado hasta la importación del informe al panel, incluido el aviso para detenerte si ese día el dolor llega a 8.</span></div>
-<div class="numero"><b>16</b><span>movimientos para 8 zonas del cuerpo, cada uno con su folleto original (NHS, Versus Arthritis, AAOS).</span></div>
-<div class="numero"><b>0</b><span>servidores. El plan viaja en el enlace, el diario se guarda en tu celular y el panel queda en tu navegador.</span></div>
+<div class="numero"><b>18 de 18</b><span>pruebas de las funciones principales superadas el 16 de diciembre de 2026. Se verificó el envío del plan y la devolución del informe por enlace, cada alerta, la confirmación de lectura, las cifras del panel y la limpieza de los datos externos.</span></div>
+<div class="numero"><b>23 de 23</b><span>verificaciones de principio a fin en dos navegadores ese mismo día. Se comprobó el proceso desde la firma del plan hasta la importación del informe al panel, incluido el aviso de detenerse cuando el dolor llega a 8.</span></div>
+<div class="numero"><b>16</b><span>movimientos de 8 zonas del cuerpo, cada uno con su folleto original (NHS, Versus Arthritis, AAOS).</span></div>
+<div class="numero"><b>0</b><span>servidores. El plan va en el enlace, el diario queda en tu celular y el panel, en tu navegador.</span></div>
 </div>
-<p class="sub" style="font-size:.93rem">En <a href="https://github.com/inematds/onde-doi-dr/blob/main/FONTES.md" target="_blank" rel="noopener">FONTES.md</a> encontrarás el enlace a cada folleto. Las pruebas están en la carpeta tests del repositorio.</p>
+<p class="sub" style="font-size:.93rem">Fuentes: <a href="https://github.com/inematds/onde-doi-dr/blob/main/FONTES.md" target="_blank" rel="noopener">FONTES.md</a>, con el enlace de cada folleto. Pruebas: carpeta tests del repositorio.</p>
 </div></section>
-
-
 
 <section id="perguntas"><div class="wrap"><div class="col">
 <p class="kicker">Preguntas</p>
@@ -684,9 +687,9 @@
 
 <section class="fecho"><div class="wrap">
 <h2>¿Le entregarías a tu paciente su plan con un código QR?</h2>
-<p>Onde Dói DR es gratis en inema.club, directamente en internet.</p>
-<div class="cta"><a class="btn" href="#comecar">Copiar la instrucción y empezar</a></div>
-<p class="tresv"><a href="https://inematds.github.io/onde-doi-dr/app/profissional/" target="_blank" rel="noopener">Abrir el panel</a> · <a href="https://github.com/inematds/onde-doi-dr/blob/main/ROADMAP.md" target="_blank" rel="noopener">Qué sigue</a> · <a href="https://github.com/inematds/onde-doi-dr/blob/main/PLAYBOOK.es.md" target="_blank" rel="noopener">Construir desde cero (guía paso a paso)</a> ·<a href="https://github.com/inematds/onde-doi-dr" target="_blank" rel="noopener">El proyecto en GitHub</a></p>
+<p>Onde Dói DR está disponible gratis en inema.club, directamente en internet.</p>
+<div class="cta"><a class="btn" href="https://inematds.github.io/onde-doi-dr/app/profissional/" target="_blank" rel="noopener">Abrir el panel</a></div>
+<p class="tresv"><a href="https://inematds.github.io/onde-doi-dr/app/profissional/" target="_blank" rel="noopener">Abrir el panel</a> · <a href="https://github.com/inematds/onde-doi-dr/blob/main/ROADMAP.md" target="_blank" rel="noopener">Lo que sigue</a> · <a href="https://github.com/inematds/onde-doi-dr/blob/main/PLAYBOOK.es.md" target="_blank" rel="noopener">Construir desde cero (guía paso a paso)</a> ·<a href="https://github.com/inematds/onde-doi-dr" target="_blank" rel="noopener">El proyecto en GitHub</a></p>
 </div></section>
 
 </main>

@@ -318,6 +318,12 @@
 .cena-n .cn-ciente{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
 .cena-n .cn-ciente span{border:1px solid var(--line);border-radius:8px;padding:4px 12px;font:600 .8rem Sora,sans-serif}
 .cena-n .cn-ciente .c{border-color:var(--amb);color:var(--amb)}
+.telas{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:18px;margin-top:28px;align-items:start}
+.telas figure{margin:0}
+.telas img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.telas figcaption{font-size:.88rem;color:var(--mut);margin-top:8px}
+.telas-nota{margin-top:10px;font-size:.9rem}
+@media (max-width:760px){.telas{grid-template-columns:1fr}}
 .q-cab{display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px;align-items:center;margin-top:16px}
 .q-cab .q-img{aspect-ratio:3/2}
 .q-cab .sub{margin:0}
@@ -340,43 +346,41 @@
 <header class="hero" id="top"><div class="wrap">
 <div class="h-top">
 <h1>
-<span class="marcao"><span class="nm">Onde Dói DR</span> <span class="esp">track your patient’s pain between visits</span></span><span class="vh">: </span>
-<span class="manchete"><span class="l">You create the plan.</span> <span class="l">It’s on their phone.</span> <span class="l"><em>You track their pain.</em></span></span>
+<span class="marcao"><span class="nm">Onde Dói DR</span> <span class="esp">track your patient's pain between visits</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">You make the plan.</span> <span class="l">It's on their phone.</span> <span class="l"><em>You track their pain.</em></span></span>
 </h1>
-<p class="lead">Between visits, it’s hard to know whether your patient did their exercises or whether their pain got worse. With Onde Dói DR, you sign the plan during the visit and share it with a link or QR code. Your patient logs their pain every day. When they send their report through WhatsApp, your dashboard shows the numbers and alerts.</p>
+<p class="lead">Between visits, it's hard to know whether your patient did the exercises or whether their pain got worse. With Onde Dói DR, you sign the plan during the visit and share it with a link or QR code. Your patient logs their pain each day. When they send the report via WhatsApp, your dashboard shows their pain scores and any alerts.</p>
 </div>
-<figure class="f2"><img alt="Onde Dói DR banner showing a physical therapist displaying the plan’s QR code on a phone" height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
+<figure class="f2"><img alt="Onde Dói DR banner showing a physical therapist holding up a phone with the plan's QR code" height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
 <div class="h-bot">
 <div class="cta">
-<a class="btn" href="#comecar">Copy the prompt and get started</a>
-<a class="btn ghost" href="https://inematds.github.io/onde-doi-dr/app/profissional/" target="_blank" rel="noopener">Open the dashboard</a>
+<a class="btn" href="https://inematds.github.io/onde-doi-dr/app/profissional/" target="_blank" rel="noopener">Open the dashboard</a>
+<a class="btn ghost" href="#comecar">How to get started</a>
 </div>
 <ul class="fatos">
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free to use right in your browser, with no sign-up or installation.</span></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Nothing is sent to a server. The dashboard stays in your browser, and the pain log stays on your patient’s phone.</span></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>17 core tests and 22 end-to-end checks passed on December 16, 2026.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free to use right in your browser. No sign-up or installation required.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>No data goes to a server. The dashboard stays in your browser, and the pain diary stays on your patient's phone.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>18 core tests and 23 end-to-end checks passed on December 16, 2026.</span></li>
 </ul>
 </div>
-<figure class="f1"><img alt="A physical therapist shows a phone to a patient with back pain during an office visit" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+<figure class="f1"><img alt="Physical therapist showing a phone to a patient with back pain during an office visit" height="733" src="../assets/hero.jpg" width="1100"/></figure>
 </div></header>
 
 <main>
 
 <section id="resumo"><div class="wrap"><div class="col">
 <p class="kicker">In one sentence</p>
-<p class="frase"><strong>You want to know how your patient is managing their pain between visits, without waiting until their next appointment to find out it got worse.</strong> This free dashboard gives you three things:</p>
+<p class="frase"><strong>You want to know how your patient is managing their pain between visits, so you can find out if it gets worse before their next appointment.</strong> This free dashboard gives you three things:</p>
 <ul class="tres-j">
-<li>the plan: you choose the movements, how much to do, and when you want to be notified. Then you sign it and share it by link or QR code;</li>
-<li>the patient diary: animations show each movement, and the patient logs their pain from 0 to 10 and any warning signs each day;</li>
-<li>the dashboard: key numbers at the top, the "Precisa de você" ("Needs you") list, and each patient's progress.</li>
+<li>the plan: you choose the movements, how much of each to do, and when your dashboard should flag a problem. Then you sign the plan and share it by link or QR code.</li>
+<li>the patient diary: animations show each movement, and the patient logs their pain from 0 to 10 and any warning signs each day.</li>
+<li>the dashboard: key numbers at the top, the "Precisa de você" list, and each patient's progress.</li>
 </ul>
-<p class="mut">You see what the patient shares. When they tap "Enviar," you get the report on WhatsApp. If their pain goes above the limit, the app asks them to send it.</p>
-<h2 style="margin-top:44px">What it means to sign the plan</h2>
-<p class="sub">You enter your name and professional license number. You confirm that you've evaluated the patient and recommend the movements in the plan. The plan then includes your signature. The patient reads it and agrees to share updates. There are no fees or contracts. It's free for the community.</p>
-<p class="analogia"><b>Like in everyday life:</b> it's like a prescription with your stamp on it. The patient opens it on their phone, sees how to do each movement, and sends back their completed diary when you ask.</p>
+<p class="mut">You get the report on WhatsApp when the patient taps "Enviar". The app asks them to send it when their pain goes above the limit you set.</p>
+<h2 style="margin-top:44px">What does it mean to "sign the plan"?</h2>
+<p class="sub">You enter your name and professional license number, confirm that you evaluated the patient, and recommend the movements. The plan includes your signature. The patient reads it and agrees to the follow-up. It's free for the community, with no fees or contracts.</p>
+<p class="analogia"><b>Like in everyday life:</b> Think of it as a prescription with your stamp on it. The patient opens it on their phone, sees how to do each movement, and sends you the completed diary when you ask.</p>
 </div></div></section>
-
-
 
 <section id="quem"><div class="wrap">
 <p class="kicker">Who it is for</p>
@@ -404,92 +408,95 @@
 <hr class="risco"/>
 <p class="kicker">How it works</p>
 <h2>How Onde Dói DR works in 4 steps</h2>
-<p class="sub">You do step 1 at the appointment and step 4 when the report arrives. In between, the app guides the patient through each step.</p>
+<p class="sub">You do step 1 during the visit and step 4 when the report arrives. In between, the app guides the patient.</p>
 <div class="passos">
 <article class="passo">
 <header><span class="n">1</span><h3>You create and sign the plan</h3></header>
-<div class="quem"><span class="tag">You</span><p>Choose the body area and select up to 12 exercises. Set how much of each exercise to do and how many times a day. Then choose when to get an alert: pain of 7 or higher, a 3-point increase in pain, or 3 days without a report. You can change each number. Confirm that you evaluated the patient and sign the plan.</p></div>
-<p class="porque"><span>Why</span> You decide what to prescribe. The app suggests how much exercise to do based on the handouts, and you make the final call based on your exam.</p>
+<div class="quem"><span class="tag">You</span><p>Choose the body area and select up to 12 exercises. Set how much to do and how many times a day. Set when the dashboard shows an alert: a pain rating of 7 or higher, a rise of 3 points, or 3 days without a report. You can change each number. Confirm that you examined the patient, then sign.</p></div>
+<p class="porque"><span>Why</span> You decide what to prescribe. The app suggests how much to do based on the handouts, and you make the final call based on your exam.</p>
 </article>
 <article class="passo">
 <header><span class="n">2</span><h3>The patient gets the plan and accepts it</h3></header>
-<div class="quem"><span class="tag">You</span><p>Show the QR code at the appointment or send the link on WhatsApp.</p></div>
-<div class="quem"><span class="tag">The patient</span><p>Opens the plan on their phone, reads it with your name on it, and agrees to log their pain in the app.</p></div>
-<p class="porque"><span>Why</span> The link itself contains the plan. The patient can open it right away without installing anything or creating an account.</p>
+<div class="quem"><span class="tag">You</span><p>Show the QR code during the visit or send the link via WhatsApp.</p></div>
+<div class="quem"><span class="tag">The patient</span><p>They open the link on their phone, read the plan with your name on it, and agree to track their pain in the app.</p></div>
+<p class="porque"><span>Why</span> The patient can open the plan straight from the link without installing anything or creating an account.</p>
 </article>
 <article class="passo">
-<header><span class="n">3</span><h3>The patient does the exercises and logs their pain every day</h3></header>
-<div class="quem"><span class="tag">The patient</span><p>Watches an animation of each exercise and checks off the ones they do. Then they tap a pain rating from 0 to 10 and say whether they noticed any warning signs.</p></div>
-<div class="quem"><span class="tag prog">The app</span><p>If the pain reaches the limit you set or the patient reports a warning sign, the app tells them to stop exercising for the day. It explains when to call emergency services (192, SAMU) and asks them to send the report.</p></div>
-<p class="porque"><span>Why</span> The plan includes your instructions, so the patient can check what to do anytime after the appointment.</p>
+<header><span class="n">3</span><h3>The patient does the exercises and logs their pain each day</h3></header>
+<div class="quem"><span class="tag">The patient</span><p>They watch an animation of each exercise and check off the ones they did. They tap a pain rating from 0 to 10 and say whether they noticed any warning signs.</p></div>
+<div class="quem"><span class="tag prog">The app</span><p>If the pain reaches the limit you set or the patient reports a warning sign, the app tells them to stop the exercises for the day. It explains when to get emergency help (192, SAMU) and asks them to send the report.</p></div>
+<p class="porque"><span>Why</span> The plan tells the patient what to do, so they can check it anytime after the visit.</p>
 </article>
 <article class="passo">
 <header><span class="n">4</span><h3>The report arrives and the dashboard updates</h3></header>
-<div class="quem"><span class="tag">The patient</span><p>Taps "Enviar relatório pelo WhatsApp" at the time you agreed on or when the app asks them to.</p></div>
-<div class="quem"><span class="tag">You</span><p>Tap the link in the message. The dashboard opens the patient’s record and updates the numbers, alerts, and pain chart.</p></div>
-<p class="porque"><span>Why</span> You can see who needs your attention first without reading every patient’s pain diary.</p>
+<div class="quem"><span class="tag">The patient</span><p>They tap "Enviar relatório pelo WhatsApp" at the time you agreed on or when the app asks them to.</p></div>
+<div class="quem"><span class="tag">You</span><p>Tap the link in the message. The dashboard opens the patient's record and updates the numbers, alerts, and pain chart.</p></div>
+<p class="porque"><span>Why</span> You can see who needs your attention first without reading every patient's diary.</p>
 </article>
 </div>
+<div class="telas">
+<figure><img alt="Actual dashboard with sample patients: 2 with a red alert, 1 with an overdue report, 4 being monitored, and a list of patients who need your attention" height="688" loading="lazy" src="../assets/tela-painel.jpg" width="1200"/><figcaption>The dashboard with fictional patients</figcaption></figure>
+<figure><img alt="Actual screen on the patient's phone telling them to skip the exercises today, with the 192 emergency number and a button to send the report via WhatsApp" height="796" loading="lazy" src="../assets/tela-paciente.jpg" width="600"/><figcaption>The patient's phone on a day when they rated their pain an 8 and reported a warning sign</figcaption></figure>
+</div>
+<p class="mut telas-nota">These screenshots show the app in Portuguese. Button names in quotes match what you see on screen.</p>
 </div></section>
-
-
 
 <section id="jeitos"><div class="wrap">
 <p class="kicker">The 3 parts</p>
 <h2>What the plan, diary, and dashboard do</h2>
-<p class="sub">The animations show the illustration, QR code, and chart that Onde Dói DR generates using the fictional patients included in the dashboard.</p>
+<p class="sub">The animations use an illustration, a QR code, and a chart made by Onde Dói DR. They feature the fictional patients included in the dashboard.</p>
 <div class="jeitos-l">
 <article class="jeito-l">
-<div class="scan cena-p" data-cena="6"><div class="ctl"><span>A new plan during the visit</span><button data-btn="" type="button">Pause</button></div>
+<div class="scan cena-p" data-cena="6"><div class="ctl"><span>A new plan at the visit</span><button data-btn="" type="button">Pause</button></div>
 <div class="cp-form">
 <p class="cp-reg">Lower back</p>
 <p class="cp-mov" data-at="1"><i>✓</i><b>Bridge</b><em>1 to 20 reps, 2 times a day</em></p>
 <p class="cp-mov" data-at="2"><i>✓</i><b>Knee to chest</b><em>1 time a day</em></p>
-<p class="cp-lim" data-at="3"><span>Alert at pain ≥ 7</span><span>3-point increase</span><span>3 days without a report</span></p>
+<p class="cp-lim" data-at="3"><span>Pain score ≥ 7</span><span>3-point increase</span><span>3 days without a report</span></p>
 <p class="cp-ass" data-at="4"><i>✓</i>I evaluated this patient and recommend these exercises. Dr. Exemplo, CREFITO-0 000000-F</p>
 </div>
-<div class="cp-qr" data-at="5"><img alt="QR code for a sample plan" height="248" src="../assets/cena-qr.svg" width="248"/><p>The plan is ready to share by QR code or link</p></div>
+<div class="cp-qr" data-at="5"><img alt="QR code for a sample plan" height="248" src="../assets/cena-qr.svg" width="248"/><p>The plan is ready. Here are its QR code and link.</p></div>
 </div>
 <div class="jl-txt">
-<p class="num">Part 1 · with you</p>
+<p class="num">Part 1 · You</p>
 <h3>The plan</h3>
-<p class="bom">You sign off on the exercises the patient will do.</p>
-<p>Choose from 16 exercises for 8 areas of the body (neck, shoulder, upper back, lower back, hip, knee, ankle, and wrist). Each exercise lists its source, with handouts from England’s National Health Service (NHS), Versus Arthritis, or the American Academy of Orthopaedic Surgeons (AAOS). You set how much and how often to exercise, add instructions, and choose when alerts appear. If you edit the plan later, it gets a new version and a new link.</p>
-<p class="analogia"><b>Like in everyday life:</b> Think of the printed exercise sheet you hand out, now with your stamp, your alert rules, and a way for the patient to report back to you.</p>
+<p class="bom">You sign the plan your patient will follow.</p>
+<p>Choose from 16 exercises for 8 areas of the body (neck, shoulder, upper back, lower back, hip, knee, ankle, and wrist). Each exercise lists its source, with handouts from the NHS (England’s public health service), Versus Arthritis, or the AAOS (American Academy of Orthopaedic Surgeons). You set how much, how often, and when to trigger an alert. You can add instructions, too. If you change the plan later, it gets a new version and link.</p>
+<p class="analogia"><b>Like in everyday life:</b> think of the exercise handout you used to print, now with your signature, your alert rules, and a way for the patient to report back.</p>
 <ul class="chips"><li>up to 12 exercises</li><li>how much and how often</li><li>alert thresholds</li><li>name and registration number</li></ul>
 </div>
 </article>
 <article class="jeito-l">
 <div class="scan cena-d" data-cena="6" data-ms="900"><div class="ctl"><span>The diary on the patient’s phone</span><button data-btn="" type="button">Pause</button></div>
 <div class="cd-des"><img alt="Bridge exercise illustration showing the starting position, lying on your back with your hips on the floor" height="300" src="../assets/cena-ponte-0.svg" width="400"/><img alt="" class="pose pose1" data-at="2" height="300" src="../assets/cena-ponte-1.svg" width="400"/><img alt="" class="pose pose2" data-at="3" height="300" src="../assets/cena-ponte-2.svg" width="400"/></div>
-<p class="cd-dia" data-at="4"><b class="ok">3</b><span>Monday · Pain was 3 out of 10. Completed 2 out of 2 exercises.</span></p>
-<p class="cd-dia" data-at="5"><b class="ruim">8</b><span>Tuesday · Pain was 8 out of 10. Reported a warning sign.</span></p>
-<div class="cd-pare" data-at="6"><b>Skip the exercises today</b><span>For urgent help, call 192 (SAMU). Send the report to your healthcare provider now.</span></div>
+<p class="cd-dia" data-at="4"><b class="ok">3</b><span>Monday · Pain 3 out of 10. Completed 2 of 2 exercises.</span></p>
+<p class="cd-dia" data-at="5"><b class="ruim">8</b><span>Tuesday · Pain 8 out of 10. Reported a warning sign.</span></p>
+<div class="cd-pare" data-at="6"><b>Skip the exercises today</b><span>In an emergency, call 192 (SAMU). Send the report to your clinician now.</span></div>
 </div>
 <div class="jl-txt">
-<p class="num">Part 2 · with the patient</p>
+<p class="num">Part 2 · Your patient</p>
 <h3>The diary</h3>
 <p class="bom">The patient sees how to do each exercise, does it, and logs their pain.</p>
-<p>An animation shows each exercise, with a red mark where it hurts and an arrow showing which way to move. The patient checks off completed exercises, rates their pain from 0 to 10, and goes through a checklist of general warning signs and signs specific to the areas in their plan. If their pain reaches the threshold or they report a warning sign, the app tells them to stop for the day and send the report. They can also download a daily reminder for their phone’s calendar.</p>
-<p class="analogia"><b>Like in everyday life:</b> Think of the blood sugar log a patient brings to a visit, with illustrations showing how to do the exercises and an alert telling them when to stop.</p>
+<p>Each animated illustration shows where it hurts in red and uses an arrow to show which way to move. The patient logs the exercises they did, rates their pain from 0 to 10, and checks for general warning signs and signs specific to the areas in their plan. If their pain reaches the threshold or they report a warning sign, the app tells them to stop exercising for the day and send the report. They can download a daily reminder for their phone calendar.</p>
+<p class="analogia"><b>Like in everyday life:</b> think of the blood sugar log a patient brings to a visit, with exercise illustrations and a warning for when to stop.</p>
 <ul class="chips"><li>animated illustrations</li><li>pain scale from 0 to 10</li><li>warning signs</li><li>calendar reminder</li></ul>
 </div>
 </article>
 <article class="jeito-l">
-<div class="scan cena-n" data-cena="5"><div class="ctl"><span>The dashboard when a report arrives</span><button data-btn="" type="button">Pause</button></div>
-<p class="cn-msg" data-at="1"><b>WhatsApp</b>Tap to open the report from Bruno Exemplo</p>
-<div class="cn-nums" data-at="2"><p class="v"><b>2</b>with red alerts</p><p class="a"><b>1</b>with an overdue report</p><p><b>4</b>being monitored</p><p><b>66%</b>of exercises completed</p><p><b>4.8</b>average pain score</p></div>
-<div class="cn-alerta" data-at="3"><span class="pil">Alert</span><b>Bruno Exemplo</b><span class="t">Pain 8 out of 10 (threshold 7) · Pain rose 4 points since the start (from 4 to 8)</span></div>
-<div class="cn-graf" data-at="4"><img alt="Chart showing Bruno Exemplo’s pain rising from 4 to 8 and crossing the alert threshold" height="120" src="../assets/cena-grafico.svg" width="320"/></div>
+<div class="scan cena-n" data-cena="5"><div class="ctl"><span>The dashboard when a report comes in</span><button data-btn="" type="button">Pause</button></div>
+<p class="cn-msg" data-at="1"><b>WhatsApp</b>Report from Bruno Exemplo. Tap to open.</p>
+<div class="cn-nums" data-at="2"><p class="v"><b>2</b>with red alerts</p><p class="a"><b>1</b>with an overdue report</p><p><b>4</b>patients you’re tracking</p><p><b>66%</b>of exercises completed</p><p><b>4.8</b>average pain score</p></div>
+<div class="cn-alerta" data-at="3"><span class="pil">Alert</span><b>Bruno Exemplo</b><span class="t">Pain 8 out of 10 (threshold 7) · Up 4 points since the start (from 4 to 8)</span></div>
+<div class="cn-graf" data-at="4"><img alt="Chart showing Bruno Exemplo’s pain score rising from 4 to 8, above the threshold line" height="120" src="../assets/cena-grafico.svg" width="320"/></div>
 <p class="cn-ciente" data-at="5"><span>Abrir</span><span class="c">Ciente</span></p>
 </div>
 <div class="jl-txt">
-<p class="num">Part 3 · with you</p>
+<p class="num">Part 3 · You</p>
 <h3>The dashboard</h3>
-<p class="bom">Patients who need your attention appear first.</p>
-<p>The top shows five numbers. You can see how many patients have red alerts, how many have overdue reports, how many you’re monitoring, what percentage of exercises they completed over the last 7 days, and the average pain score. Below, the "Precisa de você" list explains why each alert appeared. Each patient has a pain chart and a daily log. Select "Ciente" to clear an alert you’ve reviewed. If a problem comes up on a later day, a new alert appears.</p>
-<p class="analogia"><b>Like in everyday life:</b> Think of the board at the nurses’ station with beds marked in red and yellow. This one tracks patients at home.</p>
-<ul class="chips"><li>5 numbers at the top</li><li>"Precisa de você"</li><li>pain chart</li><li>backup</li></ul>
+<p class="bom">See the patients who need you first.</p>
+<p>Five numbers at the top show how many patients have red alerts, how many have overdue reports, how many you’re tracking, what percentage of exercises they completed in the last 7 days, and their average pain score. The "Precisa de você" ("Needs you") list explains each alert. Open a patient’s record to see their pain chart and daily activity. Select "Ciente" to clear an alert you’ve reviewed. If there’s a problem on another day, the alert comes back.</p>
+<p class="analogia"><b>Like in everyday life:</b> think of the board at a nurses’ station that marks beds in red and yellow, but for patients at home.</p>
+<ul class="chips"><li>5 numbers at a glance</li><li>"Precisa de você"</li><li>pain chart</li><li>backup</li></ul>
 </div>
 </article>
 </div>
@@ -497,16 +504,14 @@
 <table class="tabela">
 <thead><tr><th></th><th>The plan</th><th>The diary</th><th>The dashboard</th></tr></thead>
 <tbody>
-<tr><th>Who uses it</th><td>you, during the visit</td><td>the patient, every day</td><td>you, when a report arrives</td></tr>
-<tr><th>Where to find it</th><td>through the link or QR code</td><td>on the patient’s phone</td><td>in your computer’s browser</td></tr>
-<tr><th>What it shows</th><td>exercises, how much and how often to do them, alert thresholds, and your signature</td><td>illustrations, pain scale, warning signs, and when to stop</td><td>numbers, alerts, pain chart, and daily log</td></tr>
-<tr><th>What you get from it</th><td>a link for the patient</td><td>a report, only when the patient sends it</td><td>a backup when you download it</td></tr>
+<tr><th>Who uses it</th><td>You, at the visit</td><td>The patient, every day</td><td>You, when a report comes in</td></tr>
+<tr><th>How to access it</th><td>Through the link or QR code</td><td>On the patient’s phone</td><td>In your computer’s browser</td></tr>
+<tr><th>What it shows</th><td>Exercises, how much and how often, alert thresholds, and your signature</td><td>Illustrations, a pain scale, warning signs, and when to stop</td><td>Numbers, alerts, a pain chart, and daily activity</td></tr>
+<tr><th>What you can share or save</th><td>The link for the patient</td><td>The report, sent only when the patient taps send</td><td>The backup you download</td></tr>
 </tbody>
 </table>
 </div>
 </div></section>
-
-
 
 <section id="importantes"><div class="wrap">
 <p class="kicker">Important questions</p>
@@ -654,17 +659,15 @@
 
 <section id="prova"><div class="wrap">
 <p class="kicker">Measured</p>
-<h2>Verified with tests and sources</h2>
+<h2>What the tests and sources confirm</h2>
 <div class="numeros">
-<div class="numero"><b>17 out of 17</b><span>core tests passed on December 16, 2026. They checked that the plan and report could be shared by link, along with each alert, the “ciente” button, the dashboard numbers, and how the program cleans up incoming data.</span></div>
-<div class="numero"><b>22 out of 22</b><span>end-to-end checks passed in two browsers that same day. They covered everything from signing the plan to importing the report into the dashboard, including the warning to stop on a day when pain reached 8.</span></div>
-<div class="numero"><b>16</b><span>movements for 8 areas of the body, each with a link to the original handout (NHS, Versus Arthritis, AAOS).</span></div>
-<div class="numero"><b>0</b><span>servers needed. The plan is stored in the link, the journal stays on your phone, and the dashboard runs in your browser.</span></div>
+<div class="numero"><b>18 of 18</b><span>core tests passed on December 16, 2026. They covered sending the plan and report back and forth by link, every alert, the “ciente” button, the dashboard numbers, and how the program cleans up incoming data.</span></div>
+<div class="numero"><b>23 of 23</b><span>end-to-end checks passed in two browsers that same day. They covered everything from signing the plan to importing the report into the dashboard, including the warning to stop on a day with a pain score of 8.</span></div>
+<div class="numero"><b>16</b><span>movements for 8 areas of the body, each with a link to its original handout (NHS, Versus Arthritis, AAOS).</span></div>
+<div class="numero"><b>0</b><span>servers. The plan is shared by link, the diary stays on your phone, and the dashboard runs in your browser.</span></div>
 </div>
-<p class="sub" style="font-size:.93rem">Find links to each handout in <a href="https://github.com/inematds/onde-doi-dr/blob/main/FONTES.md" target="_blank" rel="noopener">FONTES.md</a>. The tests are in the repository’s tests folder.</p>
+<p class="sub" style="font-size:.93rem">Find links to all the handouts in <a href="https://github.com/inematds/onde-doi-dr/blob/main/FONTES.md" target="_blank" rel="noopener">FONTES.md</a>. The tests are in the repository’s tests folder.</p>
 </div></section>
-
-
 
 <section id="perguntas"><div class="wrap"><div class="col">
 <p class="kicker">Questions</p>
@@ -683,10 +686,10 @@
 
 
 <section class="fecho"><div class="wrap">
-<h2>Would you share a care plan with your patient using a QR code?</h2>
+<h2>Would you share your patient’s plan with a QR code?</h2>
 <p>Onde Dói DR is free to use online at inema.club.</p>
-<div class="cta"><a class="btn" href="#comecar">Copy the prompt and get started</a></div>
-<p class="tresv"><a href="https://inematds.github.io/onde-doi-dr/app/profissional/" target="_blank" rel="noopener">Open the dashboard</a> · <a href="https://github.com/inematds/onde-doi-dr/blob/main/ROADMAP.md" target="_blank" rel="noopener">What’s next</a> · <a href="https://github.com/inematds/onde-doi-dr/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">Build it from scratch (playbook)</a> ·<a href="https://github.com/inematds/onde-doi-dr" target="_blank" rel="noopener">The project on GitHub</a></p>
+<div class="cta"><a class="btn" href="https://inematds.github.io/onde-doi-dr/app/profissional/" target="_blank" rel="noopener">Open the dashboard</a></div>
+<p class="tresv"><a href="https://inematds.github.io/onde-doi-dr/app/profissional/" target="_blank" rel="noopener">Open the dashboard</a> · <a href="https://github.com/inematds/onde-doi-dr/blob/main/ROADMAP.md" target="_blank" rel="noopener">What’s next</a> · <a href="https://github.com/inematds/onde-doi-dr/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">Build from scratch (playbook)</a> ·<a href="https://github.com/inematds/onde-doi-dr" target="_blank" rel="noopener">The project on GitHub</a></p>
 </div></section>
 
 </main>
