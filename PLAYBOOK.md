@@ -95,7 +95,7 @@ Arquivo `app/elo.js`:
 
 `esc` existe porque o nome do paciente vem de um link: tudo que vem de fora é mostrado como texto, nunca como HTML.
 
-Conferência: `node -e "require('./app/elo.js').codificar({pac:'Ana'}).then(console.log)"` → `Q1YqSExWslJyzEtUqgUA`
+Conferência: `node -e "const E=require('./app/elo.js'); E.codificar({pac:'Ana'}).then(c => { console.log(c); return E.decodificar(c); }).then(console.log)"` → um código curto (letras, números, `-` e `_`) e, na linha de baixo, `{ pac: 'Ana' }`
 
 ## Passo 3. Os testes
 
@@ -265,7 +265,7 @@ Depois de cada uma das três partes, `node --test` tem de passar inteiro antes d
 Conferência no kit pronto (este repositório):
 
 ```bash
-git clone https://github.com/inematds/onde-doi-dr && cd onde-doi-dr
+cd .. && git clone https://github.com/inematds/onde-doi-dr && cd onde-doi-dr   # fora da sua pasta meu-dr
 node --test tests/teste.js                          # → ℹ pass 18, ℹ fail 0
 npm i -D playwright && npx playwright install chromium   # uma vez, para o teste no navegador
 node tests/navegador.mjs                            # → "tudo certo"
@@ -276,6 +276,7 @@ node tests/navegador.mjs                            # → "tudo certo"
 Objetivo: deixar o painel no ar, grátis. 🧠 você
 
 ```bash
+cd ../meu-dr          # volte para a SUA pasta
 git init -b main && git add -A && git commit -m "meu painel"
 gh repo create meu-dr --public --source=. --push
 gh api -X POST repos/<seu-usuario>/meu-dr/pages -f "source[branch]=main" -f "source[path]=/"
