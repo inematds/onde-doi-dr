@@ -110,6 +110,14 @@ test('relatório vai e volta e se junta ao que o profissional já tinha', async 
   assert.throws(() => E.validarRelatorio({ t: 'r', v: 1, plano: '<script>' }), /sem plano/);
 });
 
+test('relatório leva o plano, para abrir em outro aparelho do profissional', async () => {
+  const p = plano();
+  const rel = E.validarRelatorio(await E.decodificar(await E.codificar(E.montarRelatorio(p, diario(p, [4])))), C);
+  assert.deepEqual(rel.p, p);
+  const forjado = E.validarRelatorio({ t: 'r', v: 1, plano: 'abcd12', p: Object.assign({}, p, { id: 'outro99' }), regs: [] }, C);
+  assert.equal(forjado.p, null);
+});
+
 test('painel soma os números', () => {
   const p1 = plano(), p2 = plano({ pac: 'B' }), p3 = plano({ pac: 'C', inicio: '2026-01-01', dias: 10 });
   const res = E.resumoPainel([

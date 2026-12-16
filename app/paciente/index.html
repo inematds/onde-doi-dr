@@ -75,7 +75,8 @@
     <div class="cartao alerta" id="pare" hidden>
       <h2>Não faça os movimentos hoje</h2>
       <p id="pareMotivo"></p>
-      <p style="margin-top:10px">Dor no peito, falta de ar, perda de força, dormência nas partes íntimas, mudança para urinar ou evacuar, ou dor forte depois de queda ou acidente são urgência: ligue <strong>192 (SAMU)</strong> ou vá ao pronto-socorro.</p>
+      <p style="margin-top:10px" id="pareUrgencia">Dor no peito, falta de ar, perda de força, dormência nas partes íntimas, mudança para urinar ou evacuar, ou dor forte depois de queda ou acidente são urgência: ligue <strong>192 (SAMU)</strong> ou vá ao pronto-socorro.</p>
+      <p style="margin-top:10px" id="pareDescanso">Descanse hoje. Se a dor não baixar ou vier junto com algum sinal da lista acima, procure atendimento.</p>
       <p style="margin-top:10px">Envie o relatório ao seu profissional agora. <strong>Ele só fica sabendo se você enviar.</strong></p>
       <div class="linha-botoes"><button class="forte enviar">Enviar relatório pelo WhatsApp</button><button class="copiar">Copiar o link do relatório</button></div>
     </div>
@@ -214,6 +215,7 @@ function atualizar() {
   // Parar hoje: sinal marcado hoje ou dor no limite do profissional.
   const motivo = r.s.length ? `Você marcou: ${r.s.join('; ')}.` : (r.dor !== null && r.dor >= p.lim.dor ? `Sua dor está em ${r.dor}, no limite que o seu profissional marcou (${p.lim.dor}) ou acima.` : '');
   $('pare').hidden = !motivo; $('pareMotivo').textContent = motivo;
+  $('pareUrgencia').hidden = !r.s.length; $('pareDescanso').hidden = !!r.s.length;
   $('movsCaixa').hidden = !!motivo || !a.ativo;
   const est = $('dEstado');
   est.className = 'pilula ' + (motivo ? 'vermelho' : r.dor === null ? 'amarelo' : 'verde');

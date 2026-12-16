@@ -38,7 +38,7 @@ onde-doi-dr/
 ```
 
 Os passos 1 a 6 montam uma versão pequena e completa numa pasta sua (4 arquivos, menos de 150 linhas). O passo 7
-leva à versão deste repositório.
+leva ao **kit**: a versão completa e testada, que é este repositório.
 
 ## Passo 1. Pasta e o motor de desenho
 
@@ -55,7 +55,10 @@ Conferência: `ls app` → `catalogo.js  motor.js`
 
 ## Passo 2. O elo: plano e relatório dentro do link
 
-Objetivo: transformar um objeto em texto curto para link (JSON comprimido em base64url) e calcular os alertas. 🧠 você
+Objetivo: transformar um objeto em texto curto para link e calcular os alertas. 🧠 você
+
+O objeto vira JSON, é comprimido com `CompressionStream('deflate-raw')` (compressão que já vem no navegador e no
+Node 18+) e vira base64url, um texto só com letras, números, `-` e `_`, que pode ir num link.
 
 Arquivo `app/elo.js`:
 
@@ -92,6 +95,8 @@ Arquivo `app/elo.js`:
 
 `esc` existe porque o nome do paciente vem de um link: tudo que vem de fora é mostrado como texto, nunca como HTML.
 
+Conferência: `node -e "require('./app/elo.js').codificar({pac:'Ana'}).then(console.log)"` → `Q1YqSExWslJyzEtUqgUA`
+
 ## Passo 3. Os testes
 
 Objetivo: provar que o link vai e volta e que os alertas acendem. 🧠 você
@@ -126,6 +131,8 @@ Conferência: `node --test tests/teste.js` → `ℹ pass 3` e `ℹ fail 0`
 ## Passo 4. A página do profissional
 
 Objetivo: gerar o link do plano e mostrar os pacientes com os alertas. 🧠 você
+
+Os pacientes ficam no `localStorage`: a memória que o navegador guarda para esta página, só neste aparelho.
 
 Arquivo `app/profissional.html`:
 
@@ -168,6 +175,9 @@ function lista() {
 </script>
 </body></html>
 ```
+
+Conferência: `python3 -m http.server 8000` e abra `http://localhost:8000/app/profissional.html` → o seletor lista os
+16 movimentos (Recolher o queixo, Orelha ao ombro, …). Deixe o servidor rodando.
 
 ## Passo 5. A página do paciente
 
@@ -213,18 +223,19 @@ $('relatorio').onclick = async () => {
 </body></html>
 ```
 
+Conferência: abra `http://localhost:8000/app/paciente.html` sem nada depois do `#` → "Peça o link ao seu profissional."
+
 ## Passo 6. O ciclo inteiro
 
 Objetivo: ver o plano ir e o relatório voltar. 🧠 você
 
-```bash
-python3 -m http.server 8000
-```
+Com o servidor do passo 4 rodando (`python3 -m http.server 8000`):
 
 1. Abra `http://localhost:8000/app/profissional.html`, escreva "Ana", escolha "Ponte" e toque em **Gerar link**.
 2. Abra o link numa **janela anônima** (é o celular da paciente). Aparece "Ana: Ponte" com o desenho se mexendo.
 3. Escreva dor 8 e toque em **Salvar** → "Não faça o movimento hoje e mande o relatório. Urgência: 192."
-4. Toque em **Gerar relatório** e abra o link na janela normal (é o computador do profissional).
+4. Toque em **Gerar relatório** e abra o link numa **aba nova** da janela normal (é o computador do profissional).
+   Na mesma aba do painel só o `#` mudaria e a página pequena não recarrega.
 
 Conferência: a lista mostra `Ana: 1 dia(s) ⚠️ Dor 8 (limite 7)`.
 
@@ -249,11 +260,15 @@ Não use servidor nem biblioteca externa além de um gerador de QR code MIT. Nã
 link como HTML.
 ```
 
+Depois de cada uma das três partes, `node --test` tem de passar inteiro antes de seguir.
+
 Conferência no kit pronto (este repositório):
 
 ```bash
-node --test tests/teste.js     # → ℹ pass 17, ℹ fail 0
-node tests/navegador.mjs       # → "tudo certo" (precisa do Playwright)
+git clone https://github.com/inematds/onde-doi-dr && cd onde-doi-dr
+node --test tests/teste.js                          # → ℹ pass 18, ℹ fail 0
+npm i -D playwright && npx playwright install chromium   # uma vez, para o teste no navegador
+node tests/navegador.mjs                            # → "tudo certo"
 ```
 
 ## Passo 8. Publicar
@@ -261,7 +276,7 @@ node tests/navegador.mjs       # → "tudo certo" (precisa do Playwright)
 Objetivo: deixar o painel no ar, grátis. 🧠 você
 
 ```bash
-git init && git add -A && git commit -m "meu painel"
+git init -b main && git add -A && git commit -m "meu painel"
 gh repo create meu-dr --public --source=. --push
 gh api -X POST repos/<seu-usuario>/meu-dr/pages -f "source[branch]=main" -f "source[path]=/"
 ```
@@ -277,10 +292,12 @@ baixe a cópia de segurança de vez em quando.
 
 ## Quando der errado
 
+As linhas 2 e 3 valem para o kit completo; a versão pequena ignora relatório de plano desconhecido sem avisar.
+
 | O que aparece | Causa | Correção |
 |---|---|---|
-| O relatório abre, mas o painel não muda | O painel já estava aberto e só o `#` mudou: a página não recarrega | Ouvir o evento `hashchange` (feito em `app/profissional/index.html`) |
-| "Relatório de um plano que não está neste navegador" | O plano foi criado em outro navegador ou o navegador foi limpo | Abrir a cópia de segurança no painel |
+| O relatório abre, mas o painel não muda | O painel já estava aberto e só o `#` mudou: a página não recarrega | Abrir numa aba nova, ou ouvir o evento `hashchange` (feito em `app/profissional/index.html`) |
+| "…é de um plano que não está neste navegador" | O plano foi criado em outro navegador ou o navegador foi limpo | Abrir a cópia de segurança no painel |
 | O link não abre no celular antigo | O navegador não tem `CompressionStream` | Atualizar o navegador; o kit também aceita links sem compressão (`j…`) |
 | `python3 -m http.server` falha | A porta está ocupada | Use outra porta: `python3 -m http.server 8010` |
 

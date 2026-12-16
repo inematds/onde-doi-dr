@@ -127,15 +127,18 @@
 
   /* ---------- relatório (do paciente para o profissional) ---------- */
   function montarRelatorio(plano, registros, agora = new Date()) {
-    return { t: 'r', v: 1, plano: plano.id, versao: plano.versao, pac: plano.pac, env: agora.toISOString(),
+    // O plano vai junto: assim o profissional abre o relatório em qualquer aparelho dele (celular ou computador).
+    return { t: 'r', v: 1, plano: plano.id, versao: plano.versao, pac: plano.pac, env: agora.toISOString(), p: plano,
       regs: registros.slice(-MAX_REGISTROS).map(r => limparRegistro(r, plano)).filter(Boolean) };
   }
-  function validarRelatorio(r) {
+  function validarRelatorio(r, cat) {
     if (!r || r.t !== 'r' || r.v !== 1) throw new Error('Isto não é um relatório do Onde Dói DR.');
     const plano = txt(r.plano, 16);
     if (!/^[a-z0-9]{4,16}$/.test(plano)) throw new Error('Relatório sem plano.');
     const env = new Date(r.env);
-    return { t: 'r', v: 1, plano, versao: inteiro(r.versao, 1, 999, 1), pac: txt(r.pac, 60),
+    let planoJunto = null;
+    if (cat && r.p) { try { planoJunto = validarPlano(r.p, cat); if (planoJunto.id !== plano) planoJunto = null; } catch { planoJunto = null; } }
+    return { t: 'r', v: 1, plano, versao: inteiro(r.versao, 1, 999, 1), pac: txt(r.pac, 60), p: planoJunto,
       env: isNaN(env) ? new Date().toISOString() : env.toISOString(),
       regs: (Array.isArray(r.regs) ? r.regs : []).slice(-MAX_REGISTROS).map(x => limparRegistro(x, null)).filter(Boolean) };
   }

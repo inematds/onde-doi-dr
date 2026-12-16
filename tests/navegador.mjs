@@ -1,6 +1,11 @@
 // Teste de ponta a ponta no navegador (Playwright): profissional -> link -> paciente -> relatório -> painel.
 // Uso: node tests/navegador.mjs [pasta-das-fotos]   (sobe um servidor local na porta 18765)
-import { chromium } from '/home/nmaldaner/projetos/inemaccbot/node_modules/playwright/index.mjs';
+// Precisa do Playwright: npm i -D playwright && npx playwright install chromium
+// (ou aponte ODR_PLAYWRIGHT para o index.mjs de um Playwright já instalado).
+const { chromium } = await import(process.env.ODR_PLAYWRIGHT || 'playwright').catch(() => {
+  console.error('Playwright não encontrado. Rode: npm i -D playwright && npx playwright install chromium');
+  process.exit(2);
+});
 import { spawn } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 const fotos = process.argv[2] || ''; if (fotos) mkdirSync(fotos, { recursive: true });
@@ -59,6 +64,12 @@ try {
   await pac.reload();
   ok(await pac.isVisible('#diario'), 'diário continua depois de recarregar');
 
+  // outro aparelho do profissional (celular), sem o painel: o relatório traz o plano
+  const cel = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
+  cel.on('pageerror', e => erros.push(e.message));
+  await cel.goto(rel);
+  await cel.waitForSelector('#detalhe:not([hidden])', { timeout: 8000 }).catch(() => {});
+  ok(await cel.isVisible('#detalhe'), 'relatório abre no celular do profissional (outro navegador)');
   await pro.goto(rel);
   await pro.waitForSelector('#detalhe:not([hidden])');
   ok((await pro.textContent('#recado')).includes('importado'), 'relatório importado no painel');

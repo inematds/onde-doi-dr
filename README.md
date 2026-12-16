@@ -34,7 +34,7 @@ faz e o que ele não faz. Não instale nem mude nada antes do meu sim.
 | Na consulta | Escolhe os movimentos (16, de 8 regiões), ajusta a dose, marca quando quer ser avisado e assina o plano | Lê o QR code ou recebe o link e aceita o acompanhamento |
 | Todo dia | — | Vê os desenhos, marca o que fez, anota a dor de 0 a 10 e responde se apareceu algum sinal de alerta |
 | Dor no limite ou sinal de alerta | — | O app manda parar os movimentos naquele dia, mostra quando é urgência (192) e pede para enviar o relatório |
-| Quando combinarem | Toca no link do relatório e o painel atualiza | Toca em "Enviar relatório pelo WhatsApp" |
+| Quando combinarem | Toca no link do relatório, no celular ou no computador, e o painel daquele aparelho atualiza | Toca em "Enviar relatório pelo WhatsApp" |
 | No painel | Números do topo (com alerta, sem relatório no prazo, em acompanhamento, movimentos feitos, dor média), lista "Precisa de você" e a evolução de cada paciente | — |
 
 **O que o sistema não faz:** não avisa ninguém sozinho (o profissional só vê o que o paciente enviou), não faz
@@ -50,8 +50,9 @@ Precisa de Node 18 ou mais novo para os comandos e testes. As páginas não prec
 ```bash
 git clone https://github.com/inematds/onde-doi-dr && cd onde-doi-dr
 python3 -m http.server 8000               # painel em http://localhost:8000/app/profissional/
-node --test tests/teste.js                # 17 testes do núcleo
-node tests/navegador.mjs                  # ponta a ponta no navegador (precisa do Playwright)
+node --test tests/teste.js                # 18 testes do núcleo
+npm i -D playwright && npx playwright install chromium   # uma vez, para o teste no navegador
+node tests/navegador.mjs                  # ponta a ponta no navegador
 node kit/dr.js movimentos                 # lista os movimentos
 node kit/dr.js plano --pac "Ana" --mov ponte,gato --pro "Dra. X"   # gera o link do plano
 node kit/dr.js ler "<link do plano ou do relatório>"              # mostra o que tem no link
@@ -69,7 +70,9 @@ node kit/dr.js ler "<link do plano ou do relatório>"              # mostra o qu
 
 **Como os dados andam.** O plano vai dentro do link, depois do `#`: essa parte do endereço não sai do aparelho
 quando a página carrega. O diário fica no `localStorage` do celular do paciente. O relatório volta ao profissional
-também num link com `#r=`, que o painel lê e guarda no `localStorage` do navegador dele. Tudo é JSON comprimido
+também num link com `#r=`, que o painel lê e guarda no `localStorage` do navegador dele. O relatório leva o plano
+junto: se o profissional abrir num aparelho que ainda não tinha aquele paciente, ele entra ali também. Cada aparelho
+guarda o próprio painel; para juntar, use a cópia de segurança. Tudo é JSON comprimido
 (deflate) em base64url. Todo texto que chega por link é limpo e mostrado como texto, nunca como HTML.
 
 **Alertas** (regras em `avaliar()`, `app/comum/elo.js`):

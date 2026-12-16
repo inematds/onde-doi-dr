@@ -65,6 +65,7 @@
     </div>
     <div class="cartao">
       <h2>Pacientes acompanhados</h2>
+      <p class="meta">Toque num paciente para ver a evolução, ajustar o plano ou rever o QR code.</p>
       <div class="tabela"><table>
         <thead><tr><th>Paciente</th><th>Dia</th><th>Última dor</th><th>Fez (7 dias)</th><th>Último relatório</th><th>Situação</th></tr></thead>
         <tbody id="lista"></tbody>
@@ -90,7 +91,7 @@
       <label for="plPac">Nome ou apelido do paciente</label><input type="text" id="plPac" maxlength="60" placeholder="Como o paciente vai se reconhecer">
       <label for="plWhats">WhatsApp do paciente (opcional, fica só neste navegador)</label><input type="tel" id="plWhats" maxlength="20" placeholder="Para mandar o link direto">
       <div class="limites">
-        <div><label for="plInicio">Começa em</label><input type="text" id="plInicio" placeholder="AAAA-MM-DD"></div>
+        <div><label for="plInicio">Começa em</label><input type="date" id="plInicio"></div>
         <div><label for="plDias">Dura quantos dias</label><input type="number" id="plDias" min="1" max="120" value="28"></div>
       </div>
       <h3 style="margin-top:18px">Movimentos</h3>
@@ -113,6 +114,7 @@
     <div class="cartao aviso" id="plPronto" hidden>
       <h2>Plano pronto para o paciente</h2>
       <p>Mostre o QR code na consulta ou mande o link. Ao abrir, o paciente aceita o plano e começa o diário.</p>
+      <p class="meta">O relatório que o paciente mandar abre em qualquer aparelho seu. Cada aparelho guarda o próprio painel: para juntar tudo num só, use a cópia de segurança.</p>
       <div class="linha-botoes" style="align-items:flex-start">
         <div class="qr" id="plQR" aria-label="QR code do plano"></div>
         <div style="flex:1 1 260px">
@@ -204,7 +206,7 @@ function painel() {
     num(res.semNoticia, 'sem relatório no prazo', res.semNoticia ? 'amarelo' : '') +
     num(res.ativos, 'em acompanhamento') +
     num(res.adesaoMedia === null ? null : res.adesaoMedia + '%', 'dos movimentos feitos (7 dias, média)') +
-    num(res.dorMedia === null ? null : String(res.dorMedia).replace('.', ','), 'dor média no último registro');
+    num(res.dorMedia === null ? null : String(res.dorMedia).replace('.', ','), 'média da última dor de cada paciente');
   // "Precisa de você": um item por paciente, os de alerta vermelho primeiro.
   const itens = res.avaliados.filter(({ a }) => a.ativo && a.alertas.length)
     .sort((x, y) => peso(y.a) - peso(x.a));
@@ -315,7 +317,7 @@ $('plGerar').onclick = async () => {
   if (!dados.pac.trim()) { $('plErro').textContent = 'Escreva o nome ou apelido do paciente.'; return; }
   let plano;
   try { plano = antigo ? E.validarPlano(Object.assign({ t: 'p', v: 1 }, dados), C) : E.criarPlano(dados, C); }
-  catch (e) { $('plErro').textContent = e.message === 'Plano sem data de início.' ? 'Data de início no formato AAAA-MM-DD.' : e.message; return; }
+  catch (e) { $('plErro').textContent = e.message === 'Plano sem data de início.' ? 'Escolha a data de início.' : e.message; return; }
   base.pacientes[plano.id] = Object.assign(antigo || { registros: [], recebido: null, ciente: null, encerrado: false, criado: new Date().toISOString() },
     { plano, whatsPac: $('plWhats').value.replace(/\D/g, '').slice(0, 15), assinado: new Date().toISOString() });
   editando = plano.id; gravar();
@@ -380,9 +382,14 @@ $('dRemoverSim').onclick = () => { delete base.pacientes[aberto]; gravar(); reca
 
 /* ---------- relatórios ---------- */
 async function importarRelatorio(codigo) {
-  const r = E.validarRelatorio(await E.decodificar(codigo));
-  const p = base.pacientes[r.plano];
+  const r = E.validarRelatorio(await E.decodificar(codigo), C);
+  let p = base.pacientes[r.plano];
+  if (!p && r.p) {
+    // Plano criado em outro aparelho do profissional: o relatório traz o plano, o paciente entra aqui também.
+    p = base.pacientes[r.plano] = { plano: r.p, registros: [], recebido: null, ciente: null, encerrado: false, whatsPac: '', criado: new Date().toISOString(), deOutroAparelho: true };
+  }
   if (!p) throw new Error(`este relatório (${r.pac || 'paciente'}) é de um plano que não está neste navegador. Abra a sua cópia de segurança ou use o navegador onde criou o plano.`);
+  if (r.p && r.p.versao > p.plano.versao) p.plano = r.p;
   p.registros = E.juntarRegistros(p.registros, r.regs.map(x => Object.assign(x, { f: x.f.filter(id => p.plano.movs.some(m => m.id === id)) })));
   if (!p.recebido || r.env > p.recebido) p.recebido = r.env;
   gravar();
