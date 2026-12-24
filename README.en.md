@@ -41,6 +41,28 @@ and what it does not do. Do not install or change anything until I say yes.
 It provides no diagnoses, stores no data on a server, and charges no fees. Check your professional board’s rules
 before providing guidance remotely.
 
+## What’s in the kit
+
+This kit helps you build your patient's exercise plan during the visit and track their pain, the exercises they did, and any alerts through the reports they send. Here’s what you get:
+
+**The main parts**
+
+- **[Clinician dashboard](app/profissional/index.html)**: shows the key numbers at the top, the "Precisa de você" list, and each patient's pain over time.
+- **[Plan with link and QR code](app/profissional/index.html)**: combines exercises, how much to do, and alert thresholds into a plan with your name on it, ready to share by link or QR code.
+- **[Patient diary](app/paciente/index.html)**: shows an animation of each exercise, saves the pain rating from 0 to 10, and prepares the report the patient sends via WhatsApp.
+- **[Exercise catalog](app/comum/catalogo.js)**: brings together 16 exercises for 8 areas of the body, with steps, a suggested amount, what to avoid, and the source of each one.
+- **[Alert rules](app/comum/elo.js)**: calculates five alerts: warning sign, high pain, rising pain, missing report, and few exercises completed.
+
+**What else is included**
+
+- **[Sample patients](app/profissional/index.html)**: fills the dashboard with four fictional patients, so you can see the alerts before using it with a real patient.
+- **[Backup](app/profissional/index.html)**: downloads the dashboard data to a file that you can open again on another computer.
+- **[List of sources and precautions (in Portuguese)](FONTES.md)**: tells you which health handout each exercise came from and what to check before recommending it.
+- **[Playbook](PLAYBOOK.en.md)**: teaches you to build a small version from scratch, in 8 steps, with a ready-made prompt for the AI to complete the rest.
+- **[Terminal commands](kit/dr.js)**: lists the exercises, generates a plan link, and shows what a link contains; requires Node, a free program.
+- **[Automated tests](tests)**: checks the rules and the path from plan to report; it's for anyone who will change the code and requires Node.
+- **[Roadmap of what comes next](ROADMAP.en.md)**: separates what's already done from what still needs to be built, such as automatic adjustment of how much to do and real-time notifications.
+
 ---
 
 ## Technical setup

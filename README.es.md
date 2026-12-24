@@ -41,6 +41,28 @@ y qué no hace. No instales ni cambies nada hasta que te diga que sí.
 diagnósticos, no guarda nada en un servidor y no cobra nada. Antes de dar indicaciones a distancia, consulta las
 normas de tu consejo profesional.
 
+## Qué incluye el kit
+
+Este kit te ayuda a preparar el plan de movimientos del paciente en la consulta y a seguir el dolor, los movimientos hechos y las alertas con los informes que te envía. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Panel del profesional](app/profissional/index.html)**: muestra las cifras de la parte superior, la lista "Precisa de você" y la evolución del dolor de cada paciente.
+- **[Plan con enlace y código QR](app/profissional/index.html)**: reúne movimientos, dosis y límites de alerta en un plan con tu nombre, listo para compartir con un enlace o un código QR.
+- **[Diario del paciente](app/paciente/index.html)**: muestra una animación de cada movimiento, guarda el dolor de 0 a 10 y prepara el informe que el paciente envía por WhatsApp.
+- **[Catálogo de movimientos](app/comum/catalogo.js)**: reúne 16 movimientos de 8 zonas del cuerpo, con pasos, dosis sugerida, qué evitar y la fuente de cada uno.
+- **[Reglas de las alertas](app/comum/elo.js)**: calcula cinco alertas: señal de alerta, dolor alto, dolor en aumento, falta de informe y pocos movimientos hechos.
+
+**Qué más incluye**
+
+- **[Pacientes de ejemplo](app/profissional/index.html)**: llena el panel con cuatro pacientes ficticios, para que veas las alertas antes de usarlo con alguien.
+- **[Copia de seguridad](app/profissional/index.html)**: descarga los datos del panel en un archivo, que puedes volver a abrir en otra computadora.
+- **[Lista de fuentes y precauciones (en portugués)](FONTES.md)**: indica de qué folleto de salud salió cada movimiento y qué revisar antes de indicarlo.
+- **[Playbook](PLAYBOOK.es.md)**: enseña a construir una versión pequeña desde cero, en 8 pasos, con una instrucción lista para que la IA complete el resto.
+- **[Comandos para la terminal](kit/dr.js)**: lista los movimientos, genera el enlace de un plan y muestra qué contiene un enlace; requiere Node, un programa gratuito.
+- **[Pruebas automáticas](tests)**: verifica las reglas y el recorrido del plan al informe; es para quien va a modificar el código y requiere Node.
+- **[Mapa de lo que viene después](ROADMAP.es.md)**: separa lo que ya está listo de lo que todavía falta hacer, como el ajuste automático de la dosis y el aviso al instante.
+
 ---
 
 ## Instalación técnica

@@ -41,6 +41,28 @@ faz e o que ele não faz. Não instale nem mude nada antes do meu sim.
 diagnóstico, não guarda nada em servidor e não cobra nada. Antes de orientar a distância, confira as regras do
 seu conselho profissional.
 
+## O que vem no kit
+
+Este kit serve para você montar o plano de movimentos do paciente na consulta e acompanhar a dor, os movimentos feitos e os alertas pelos relatórios que ele envia. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Painel do profissional](app/profissional/index.html)**: mostra os números do topo, a lista "Precisa de você" e a evolução da dor de cada paciente.
+- **[Plano com link e QR code](app/profissional/index.html)**: junta movimentos, dose e limites de alerta num plano com o seu nome, pronto para entregar por link ou QR code.
+- **[Diário do paciente](app/paciente/index.html)**: mostra cada movimento animado, guarda a dor de 0 a 10 e prepara o relatório que o paciente envia pelo WhatsApp.
+- **[Catálogo de movimentos](app/comum/catalogo.js)**: reúne 16 movimentos de 8 regiões do corpo, com passos, dose sugerida, o que evitar e a fonte de cada um.
+- **[Regras dos alertas](app/comum/elo.js)**: calcula cinco alertas: sinal de alerta, dor alta, dor subindo, falta de relatório e poucos movimentos feitos.
+
+**O que vem junto**
+
+- **[Pacientes de exemplo](app/profissional/index.html)**: enche o painel com quatro pacientes fictícios, para você ver os alertas antes de usar com alguém.
+- **[Cópia de segurança](app/profissional/index.html)**: baixa os dados do painel num arquivo, que você abre de novo em outro computador.
+- **[Lista de fontes e cuidados](FONTES.md)**: diz de qual folheto de saúde veio cada movimento e o que conferir antes de indicar.
+- **[Playbook](PLAYBOOK.md)**: ensina a construir uma versão pequena do zero, em 8 passos, com um pedido pronto para a IA completar o resto.
+- **[Comandos para o terminal](kit/dr.js)**: lista os movimentos, gera o link de um plano e mostra o que há num link; precisa do Node, programa gratuito.
+- **[Testes automáticos](tests)**: confere as regras e o caminho do plano ao relatório; é para quem vai mexer no código e precisa do Node.
+- **[Mapa do que vem depois](ROADMAP.md)**: separa o que já está pronto do que ainda falta fazer, como o ajuste automático da dose e o aviso na hora.
+
 ---
 
 ## Instalação técnica
