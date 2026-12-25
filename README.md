@@ -41,6 +41,14 @@ faz e o que ele não faz. Não instale nem mude nada antes do meu sim.
 diagnóstico, não guarda nada em servidor e não cobra nada. Antes de orientar a distância, confira as regras do
 seu conselho profissional.
 
+## Quanto custa
+
+Nada: o guia, o painel e o app do paciente são grátis, sem cadastro e sem cobrança por uso. Você e o paciente só precisam de navegador, internet e, de preferência, WhatsApp. A IA é opcional, para explicar ou modificar o projeto, e usa o plano que você já tem.
+
+- **🧠 IA:** Opcional. Explica o projeto ou ajuda a montar a sua versão, com os pedidos prontos do kit. Gasta o limite do seu plano. O painel e o app não usam IA.
+- **⚙️ Programa, sem IA:** O plano, o QR code, o diário, os alertas e os números do painel rodam no navegador, sem gastar IA. Os dados ficam em cada aparelho.
+- **🔌 Serviço externo:** Não há API paga nem chave. O app só abre o WhatsApp com a mensagem pronta, e a pessoa toca em enviar. As letras das telas vêm do Google Fonts.
+
 ## O que vem no kit
 
 Este kit serve para você montar o plano de movimentos do paciente na consulta e acompanhar a dor, os movimentos feitos e os alertas pelos relatórios que ele envia. Para isso, você recebe:

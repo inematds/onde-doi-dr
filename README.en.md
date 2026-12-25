@@ -41,6 +41,14 @@ and what it does not do. Do not install or change anything until I say yes.
 It provides no diagnoses, stores no data on a server, and charges no fees. Check your professional board’s rules
 before providing guidance remotely.
 
+## How much it costs
+
+Nothing: the guide, the dashboard, and the patient app are free, with no sign-up and no usage fees. You and your patient only need a web browser, an internet connection, and preferably WhatsApp. AI is optional, for explaining or modifying the project, and it uses the AI subscription you already have.
+
+- **🧠 AI:** Optional. It explains the project or helps you build your own version, using the kit's ready-made prompts. It counts toward your subscription's usage limit. The dashboard and the app don't use AI.
+- **⚙️ Software, no AI:** The plan, the QR code, the diary, the alerts, and the dashboard's key numbers run in the browser, without using any AI. The data stays on each device.
+- **🔌 External service:** There's no paid API and no key. The app just opens WhatsApp with the message ready, and the person taps send. The fonts on the screens come from Google Fonts.
+
 ## What’s in the kit
 
 This kit helps you build your patient's exercise plan during the visit and track their pain, the exercises they did, and any alerts through the reports they send. Here’s what you get:
